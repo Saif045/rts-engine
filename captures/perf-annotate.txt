@@ -1,0 +1,2084 @@
+ Percent |	Source code & Disassembly of rts for cpu_core/cycles/u (1199 samples, percent: local period)
+------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3    Disassembly of section .text:
+         :
+         : 5    00000000000014c0 <move(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)>:
+         :
+         : 7    units.emplace_back(position, destination, speed);
+         : 8    }
+         : 9    }
+         :
+         : 11   void move(std::pmr::vector<Unit> &units) {
+    0.00 :   14c0:   endbr64
+         : 13   : _M_current() { }
+         :
+         : 15   __attribute__((__always_inline__))
+         : 16   explicit _GLIBCXX_CONSTEXPR
+         : 17   __normal_iterator(const _Iterator& __i) _GLIBCXX_NOEXCEPT
+         : 18   : _M_current(__i) { }
+    0.00 :   14c4:   mov    0x8(%rdi),%rax
+    0.00 :   14c8:   mov    0x10(%rdi),%rdx
+         : 21   RTS_PROFILE_ZONE("Movement");
+         : 22   for (auto &unit : units) {
+    0.00 :   14cc:   cmp    %rax,%rdx
+    0.00 :   14cf:   je     1569 <move(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)+0xa9>
+    0.00 :   14d5:   movss  0xb27(%rip),%xmm2        # 2004 <_IO_stdin_used+0x4>
+         : 26   if (distance <= step) {
+         : 27   unit.position.coordinates = unit.destination.coordinates;
+         : 28   continue;
+         : 29   }
+         :
+         : 31   unit.position.coordinates.x += (dx / distance) * step;
+    0.00 :   14dd:   movq   0xb73(%rip),%xmm5        # 2058 <typeinfo name for TrackingMemory+0x18>
+    0.00 :   14e5:   jmp    1521 <move(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)+0x61>
+    0.00 :   14e7:   nopw   0x0(%rax,%rax,1)
+    2.58 :   14f0:   movq   %xmm0,%xmm0
+    2.45 :   14f4:   shufps $0xe0,%xmm1,%xmm1
+    0.00 :   14f8:   movlhps %xmm5,%xmm1
+    0.40 :   14fb:   shufps $0xe0,%xmm3,%xmm3
+    0.00 :   14ff:   divps  %xmm1,%xmm0
+    4.60 :   1502:   movq   %xmm3,%xmm3
+         : 41   for (auto &unit : units) {
+    0.00 :   1506:   add    $0x1c,%rax
+         : 43   unit.position.coordinates.x += (dx / distance) * step;
+    0.00 :   150a:   movq   %xmm0,%xmm0
+    1.68 :   150e:   mulps  %xmm3,%xmm0
+    1.41 :   1511:   movq   %xmm0,%xmm0
+    1.67 :   1515:   addps  %xmm4,%xmm0
+    1.95 :   1518:   movlps %xmm0,-0x1c(%rax)
+         : 49   for (auto &unit : units) {
+    0.08 :   151c:   cmp    %rax,%rdx
+    0.00 :   151f:   je     1569 <move(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)+0xa9>
+         : 52   float dx = unit.destination.coordinates.x - unit.position.coordinates.x;
+    1.50 :   1521:   movq   (%rax),%xmm4
+    3.51 :   1525:   movq   0xc(%rax),%xmm0
+    1.68 :   152a:   subps  %xmm4,%xmm0
+    7.21 :   152d:   movaps %xmm0,%xmm6
+    6.17 :   1530:   movaps %xmm0,%xmm1
+         : 58   float distance = std::sqrt(dx * dx + dy * dy);
+    0.91 :   1533:   shufps $0xe5,%xmm6,%xmm6
+    2.33 :   1537:   mulss  %xmm0,%xmm1
+    1.00 :   153b:   movaps %xmm6,%xmm3
+    1.60 :   153e:   mulss  %xmm6,%xmm3
+    1.77 :   1542:   addss  %xmm3,%xmm1
+         : 64   float step = unit.movementSpeed * deltaTime;
+    1.41 :   1546:   movss  0x18(%rax),%xmm3
+    6.56 :   154b:   mulss  %xmm2,%xmm3
+         : 67   using ::sqrt;
+         :
+         : 69   #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+         : 70   inline _GLIBCXX_CONSTEXPR float
+         : 71   sqrt(float __x)
+         : 72   { return __builtin_sqrtf(__x); }
+    6.76 :   154f:   sqrtss %xmm1,%xmm1
+         : 74   if (distance <= step) {
+   14.28 :   1553:   comiss %xmm1,%xmm3
+   13.65 :   1556:   jb     14f0 <move(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)+0x30>
+         : 77   unit.position.coordinates = unit.destination.coordinates;
+    7.93 :   1558:   mov    0xc(%rax),%rcx
+         : 79   for (auto &unit : units) {
+    2.25 :   155c:   add    $0x1c,%rax
+         : 81   unit.position.coordinates = unit.destination.coordinates;
+    1.33 :   1560:   mov    %rcx,-0x1c(%rax)
+         : 83   for (auto &unit : units) {
+    1.33 :   1564:   cmp    %rax,%rdx
+    0.00 :   1567:   jne    1521 <move(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)+0x61>
+         : 86   unit.position.coordinates.y += (dy / distance) * step;
+         : 87   }
+         : 88   }
+    0.00 :   1569:   ret
+ Percent |	Source code & Disassembly of rts for cpu_core/cycles/u (2 samples, percent: local period)
+---------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3    Disassembly of section .text:
+         :
+         : 5    0000000000001640 <randomFloat(float, float)>:
+         : 6    Position position;
+         : 7    Position destination;
+         : 8    float movementSpeed;
+         : 9    };
+         :
+         : 11   float randomFloat(float min, float max) {
+    0.00 :   1640:   endbr64
+    0.00 :   1644:   push   %r14
+    0.00 :   1646:   push   %rbx
+    0.00 :   1647:   sub    $0x1000,%rsp
+    0.00 :   164e:   orq    $0x0,(%rsp)
+    0.00 :   1653:   sub    $0x3d8,%rsp
+    0.00 :   165a:   lea    0x2b1f(%rip),%rsi        # 4180 <randomFloat(float, float)::generator>
+    0.00 :   1661:   movss  %xmm0,0x8(%rsp)
+    0.00 :   1667:   mov    %fs:0x28,%rax
+    0.00 :   1670:   mov    %rax,0x13c8(%rsp)
+    0.00 :   1678:   xor    %eax,%eax
+         : 23   static std::mt19937 generator(std::random_device{}());
+    0.00 :   167a:   movzbl 0x2adf(%rip),%eax        # 4160 <guard variable for randomFloat(float, float)::generator>
+    0.00 :   1681:   test   %al,%al
+    0.00 :   1683:   jne    16ac <randomFloat(float, float)+0x6c>
+    0.00 :   1685:   lea    0x2ad4(%rip),%rdi        # 4160 <guard variable for randomFloat(float, float)::generator>
+    0.00 :   168c:   movss  %xmm1,0x10(%rsp)
+    0.00 :   1692:   call   1210 <__cxa_guard_acquire@plt>
+    0.00 :   1697:   movss  0x10(%rsp),%xmm1
+    0.00 :   169d:   lea    0x2adc(%rip),%rsi        # 4180 <randomFloat(float, float)::generator>
+    0.00 :   16a4:   test   %eax,%eax
+    0.00 :   16a6:   jne    17ca <randomFloat(float, float)+0x18a>
+         : 34   mersenne_twister_engine<_UIntType, __w, __n, __m, __r, __a, __u, __d,
+         : 35   __s, __b, __t, __c, __l, __f>::
+         : 36   operator()()
+         : 37   {
+         : 38   // Reload the vector - cost is O(n) amortized over n calls.
+         : 39   if (_M_p >= state_size)
+    0.00 :   16ac:   mov    0x3e4d(%rip),%rax        # 5500 <randomFloat(float, float)::generator+0x1380>
+    0.00 :   16b3:   cmp    $0x26f,%rax
+    0.00 :   16b9:   ja     17a0 <randomFloat(float, float)+0x160>
+         : 43   _M_gen_rand();
+         :
+         : 45   // Calculate o(x(i)).
+         : 46   result_type __z = _M_x[_M_p++];
+    0.00 :   16bf:   lea    0x1(%rax),%rdx
+    0.00 :   16c3:   mov    %rdx,0x3e36(%rip)        # 5500 <randomFloat(float, float)::generator+0x1380>
+    0.00 :   16ca:   mov    (%rsi,%rax,8),%rdx
+         : 50   __z ^= (__z >> __u) & __d;
+    0.00 :   16ce:   mov    %rdx,%rax
+    0.00 :   16d1:   shr    $0xb,%rax
+    0.00 :   16d5:   mov    %eax,%eax
+    0.00 :   16d7:   xor    %rax,%rdx
+         : 55   __z ^= (__z << __s) & __b;
+    0.00 :   16da:   mov    %rdx,%rax
+    0.00 :   16dd:   shl    $0x7,%rax
+    0.00 :   16e1:   and    $0x9d2c5680,%eax
+    0.00 :   16e6:   xor    %rdx,%rax
+         : 60   __z ^= (__z << __t) & __c;
+    0.00 :   16e9:   mov    %rax,%rdx
+    0.00 :   16ec:   shl    $0xf,%rdx
+    0.00 :   16f0:   and    $0xefc60000,%edx
+    0.00 :   16f6:   xor    %rdx,%rax
+         : 65   __z ^= (__z >> __l);
+    0.00 :   16f9:   mov    %rax,%rdx
+    0.00 :   16fc:   shr    $0x12,%rdx
+         : 68   _RealType __ret;
+         : 69   _RealType __sum = _RealType(0);
+         : 70   _RealType __tmp = _RealType(1);
+         : 71   for (size_t __k = __m; __k != 0; --__k)
+         : 72   {
+         : 73   __sum += _RealType(__urng() - __urng.min()) * __tmp;
+    0.00 :   1700:   xor    %rdx,%rax
+    0.00 :   1703:   js     1780 <randomFloat(float, float)+0x140>
+    0.00 :   1705:   pxor   %xmm2,%xmm2
+    0.00 :   1709:   cvtsi2ss %rax,%xmm2
+  100.00 :   170e:   pxor   %xmm0,%xmm0
+         : 79   operator()(_UniformRandomNumberGenerator& __urng,
+         : 80   const param_type& __p)
+         : 81   {
+         : 82   __detail::_Adaptor<_UniformRandomNumberGenerator, result_type>
+         : 83   __aurng(__urng);
+         : 84   return (__aurng() * (__p.b() - __p.a())) + __p.a();
+    0.00 :   1712:   movss  0x8(%rsp),%xmm4
+         : 86   }
+         : 87   __ret = __sum / __tmp;
+         : 88   if (__builtin_expect(__ret >= _RealType(1), 0))
+         : 89   {
+         : 90   #if _GLIBCXX_USE_C99_MATH_FUNCS
+         : 91   __ret = std::nextafter(_RealType(1), _RealType(0));
+    0.00 :   1718:   movss  0x8e8(%rip),%xmm3        # 2008 <_IO_stdin_used+0x8>
+         : 93   __sum += _RealType(__urng() - __urng.min()) * __tmp;
+    0.00 :   1720:   addss  %xmm0,%xmm2
+         : 95   __ret = __sum / __tmp;
+    0.00 :   1724:   mulss  0x8e0(%rip),%xmm2        # 200c <_IO_stdin_used+0xc>
+         : 97   __ret = std::nextafter(_RealType(1), _RealType(0));
+    0.00 :   172c:   movss  0x924(%rip),%xmm0        # 2058 <typeinfo name for TrackingMemory+0x18>
+    0.00 :   1734:   subss  %xmm4,%xmm1
+    0.00 :   1738:   cmpless %xmm2,%xmm0
+    0.00 :   173d:   andps  %xmm0,%xmm3
+    0.00 :   1740:   andnps %xmm2,%xmm0
+    0.00 :   1743:   movaps %xmm0,%xmm2
+    0.00 :   1746:   orps   %xmm3,%xmm2
+    0.00 :   1749:   mulss  %xmm2,%xmm1
+    0.00 :   174d:   addss  %xmm1,%xmm4
+    0.00 :   1751:   movaps %xmm4,%xmm0
+         : 108  std::uniform_real_distribution<float> distribution(min, max);
+         :
+         : 110  return distribution(generator);
+         : 111  }
+    0.00 :   1754:   mov    0x13c8(%rsp),%rax
+    0.00 :   175c:   sub    %fs:0x28,%rax
+    0.00 :   1765:   jne    18e1 <randomFloat(float, float)+0x2a1>
+    0.00 :   176b:   add    $0x13d8,%rsp
+    0.00 :   1772:   pop    %rbx
+    0.00 :   1773:   pop    %r14
+    0.00 :   1775:   ret
+    0.00 :   1776:   cs nopw 0x0(%rax,%rax,1)
+         : 120  __sum += _RealType(__urng() - __urng.min()) * __tmp;
+    0.00 :   1780:   mov    %rax,%rdx
+    0.00 :   1783:   and    $0x1,%eax
+    0.00 :   1786:   pxor   %xmm2,%xmm2
+    0.00 :   178a:   shr    $1,%rdx
+    0.00 :   178d:   or     %rax,%rdx
+    0.00 :   1790:   cvtsi2ss %rdx,%xmm2
+    0.00 :   1795:   addss  %xmm2,%xmm2
+    0.00 :   1799:   jmp    170e <randomFloat(float, float)+0xce>
+    0.00 :   179e:   xchg   %ax,%ax
+         : 130  _M_gen_rand();
+    0.00 :   17a0:   mov    %rsi,%rdi
+    0.00 :   17a3:   mov    %rsi,0x10(%rsp)
+    0.00 :   17a8:   movss  %xmm1,0x1c(%rsp)
+    0.00 :   17ae:   call   1d40 <std::mersenne_twister_engine<unsigned long, 32ul, 624ul, 397ul, 31ul, 2567483615ul, 11ul, 4294967295ul, 7ul, 2636928640ul, 15ul, 4022730752ul, 18ul, 1812433253ul>::_M_gen_rand()>
+         : 135  result_type __z = _M_x[_M_p++];
+    0.00 :   17b3:   movss  0x1c(%rsp),%xmm1
+    0.00 :   17b9:   mov    0x10(%rsp),%rsi
+    0.00 :   17be:   mov    0x3d3b(%rip),%rax        # 5500 <randomFloat(float, float)::generator+0x1380>
+    0.00 :   17c5:   jmp    16bf <randomFloat(float, float)+0x7f>
+         : 140  _Alloc_hider(pointer __dat, const _Alloc& __a = _Alloc())
+         : 141  : allocator_type(__a), _M_p(__dat) { }
+         : 142  #else
+         : 143  _GLIBCXX20_CONSTEXPR
+         : 144  _Alloc_hider(pointer __dat, const _Alloc& __a)
+         : 145  : allocator_type(__a), _M_p(__dat) { }
+    0.00 :   17ca:   lea    0x30(%rsp),%rbx
+    0.00 :   17cf:   lea    0x20(%rsp),%rsi
+         : 148  return __s1;
+         : 149  #if __cplusplus >= 202002L
+         : 150  if (std::__is_constant_evaluated())
+         : 151  return __gnu_cxx::char_traits<char_type>::copy(__s1, __s2, __n);
+         : 152  #endif
+         : 153  return static_cast<char_type*>(__builtin_memcpy(__s1, __s2, __n));
+    0.00 :   17d4:   movl   $0x61666564,0x30(%rsp)
+         : 155  random_device() { _M_init("default"); }
+    0.00 :   17dc:   lea    0x40(%rsp),%rdi
+    0.00 :   17e1:   mov    %rbx,0x20(%rsp)
+    0.00 :   17e6:   movl   $0x746c7561,0x33(%rsp)
+         : 159  { _M_dataplus._M_p = __p; }
+         :
+         : 161  _GLIBCXX20_CONSTEXPR
+         : 162  void
+         : 163  _M_length(size_type __length)
+         : 164  { _M_string_length = __length; }
+    0.00 :   17ee:   movq   $0x7,0x28(%rsp)
+         : 166  __c1 = __c2;
+    0.00 :   17f7:   movb   $0x0,0x37(%rsp)
+    0.00 :   17fc:   call   11f0 <std::random_device::_M_init(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@plt>
+         :
+         : 170  _GLIBCXX20_CONSTEXPR
+         : 171  pointer
+         : 172  _M_data() const
+         : 173  { return _M_dataplus._M_p; }
+    0.00 :   1801:   mov    0x20(%rsp),%rdi
+         :
+         : 176  _GLIBCXX20_CONSTEXPR
+         : 177  bool
+         : 178  _M_is_local() const
+         : 179  {
+         : 180  if (_M_data() == _M_local_data())
+    0.00 :   1806:   movss  0x10(%rsp),%xmm1
+    0.00 :   180c:   cmp    %rbx,%rdi
+    0.00 :   180f:   je     1825 <randomFloat(float, float)+0x1e5>
+         : 184  }
+         :
+         : 186  _GLIBCXX20_CONSTEXPR
+         : 187  void
+         : 188  _M_destroy(size_type __size) throw()
+         : 189  { _Alloc_traits::deallocate(_M_get_allocator(), _M_data(), __size + 1); }
+    0.00 :   1811:   mov    0x30(%rsp),%rax
+    0.00 :   1816:   lea    0x1(%rax),%rsi
+         : 192  _GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n),
+         : 193  std::align_val_t(alignof(_Tp)));
+         : 194  return;
+         : 195  }
+         : 196  #endif
+         : 197  _GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+    0.00 :   181a:   call   1190 <operator delete(void*, unsigned long)@plt>
+    0.00 :   181f:   movss  0x10(%rsp),%xmm1
+         : 200  { return this->_M_getval(); }
+    0.00 :   1825:   lea    0x40(%rsp),%rdi
+    0.00 :   182a:   movss  %xmm1,0x10(%rsp)
+    0.00 :   1830:   call   11d0 <std::random_device::_M_getval()@plt>
+         : 204  static std::mt19937 generator(std::random_device{}());
+    0.00 :   1835:   mov    %eax,%ecx
+         : 206  mersenne_twister_engine<_UIntType, __w, __n, __m, __r, __a, __u, __d,
+    0.00 :   1837:   movss  0x10(%rsp),%xmm1
+         : 208  for (size_t __i = 1; __i < state_size; ++__i)
+    0.00 :   183d:   mov    $0x1,%edx
+    0.00 :   1842:   lea    0x2937(%rip),%rsi        # 4180 <randomFloat(float, float)::generator>
+         : 211  _M_x[0] = __detail::__mod<_UIntType,
+    0.00 :   1849:   mov    %rcx,0x2930(%rip)        # 4180 <randomFloat(float, float)::generator>
+         : 213  for (size_t __i = 1; __i < state_size; ++__i)
+    0.00 :   1850:   nopl   0x0(%rax)
+    0.00 :   1854:   data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   185f:   data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   186a:   data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   1875:   data16 cs nopw 0x0(%rax,%rax,1)
+         : 219  __x ^= __x >> (__w - 2);
+    0.00 :   1880:   mov    %rcx,%rax
+    0.00 :   1883:   shr    $0x1e,%rax
+    0.00 :   1887:   xor    %rcx,%rax
+         : 223  __x *= __f;
+    0.00 :   188a:   imul   $0x6c078965,%rax,%rax
+         : 225  __res %= __m;
+    0.00 :   1891:   lea    (%rax,%rdx,1),%ecx
+         : 227  _M_x[__i] = __detail::__mod<_UIntType,
+    0.00 :   1894:   mov    %rcx,(%rsi,%rdx,8)
+         : 229  for (size_t __i = 1; __i < state_size; ++__i)
+    0.00 :   1898:   add    $0x1,%rdx
+    0.00 :   189c:   cmp    $0x270,%rdx
+    0.00 :   18a3:   jne    1880 <randomFloat(float, float)+0x240>
+    0.00 :   18a5:   lea    0x28b4(%rip),%rdi        # 4160 <guard variable for randomFloat(float, float)::generator>
+    0.00 :   18ac:   mov    %rsi,0x10(%rsp)
+    0.00 :   18b1:   movss  %xmm1,0x1c(%rsp)
+         : 236  _M_p = state_size;
+    0.00 :   18b7:   movq   $0x270,0x3c3e(%rip)        # 5500 <randomFloat(float, float)::generator+0x1380>
+    0.00 :   18c2:   call   1160 <__cxa_guard_release@plt>
+         : 239  { _M_fini(); }
+    0.00 :   18c7:   lea    0x40(%rsp),%rdi
+    0.00 :   18cc:   call   1180 <std::random_device::_M_fini()@plt>
+    0.00 :   18d1:   movss  0x1c(%rsp),%xmm1
+    0.00 :   18d7:   mov    0x10(%rsp),%rsi
+    0.00 :   18dc:   jmp    16ac <randomFloat(float, float)+0x6c>
+         : 245  }
+    0.00 :   18e1:   call   11a0 <__stack_chk_fail@plt>
+    0.00 :   18e6:   endbr64
+    0.00 :   18ea:   jmp    1240 <randomFloat(float, float) [clone .cold]>
+    0.00 :   18ef:   endbr64
+         : 250  { return _M_dataplus._M_p; }
+    0.00 :   18f3:   jmp    1282 <randomFloat(float, float) [clone .cold]+0x42>
+ Percent |	Source code & Disassembly of rts for cpu_core/cycles/u (2 samples, percent: local period)
+---------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3    Disassembly of section .text:
+         :
+         : 5    0000000000001900 <init(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)>:
+         : 6    static std::mt19937 generator(std::random_device{}());
+         : 7    std::uniform_real_distribution<float> distribution(min, max);
+         :
+         : 9    return distribution(generator);
+         : 10   }
+         : 11   void init(std::pmr::vector<Unit> &units) {
+    0.00 :   1900:   endbr64
+    0.00 :   1904:   push   %r15
+    0.00 :   1906:   push   %r14
+    0.00 :   1908:   push   %r13
+    0.00 :   190a:   mov    %rdi,%r13
+    0.00 :   190d:   push   %r12
+    0.00 :   190f:   push   %rbp
+    0.00 :   1910:   push   %rbx
+    0.00 :   1911:   sub    $0x48,%rsp
+         : 21   _GLIBCXX_NODISCARD _GLIBCXX20_CONSTEXPR
+         : 22   size_type
+         : 23   capacity() const _GLIBCXX_NOEXCEPT
+         : 24   {
+         : 25   ptrdiff_t __dif = this->_M_impl._M_end_of_storage
+         : 26   - this->_M_impl._M_start;
+    0.00 :   1915:   mov    0x8(%rdi),%rbx
+    0.00 :   1919:   mov    0x18(%rdi),%rax
+    0.00 :   191d:   sub    %rbx,%rax
+         : 30   vector<_Tp, _Alloc>::
+         : 31   reserve(size_type __n)
+         : 32   {
+         : 33   if (__n > this->max_size())
+         : 34   __throw_length_error(__N("vector::reserve"));
+         : 35   if (this->capacity() < __n)
+    0.00 :   1920:   cmp    $0x2ab964,%rax
+    0.00 :   1926:   jg     19b3 <init(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)+0xb3>
+         : 38   ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+    0.00 :   192c:   mov    0x10(%rdi),%rbp
+    0.00 :   1930:   mov    (%rdi),%rdi
+         :
+         : 42   [[nodiscard]]
+         : 43   void*
+         : 44   allocate(size_t __bytes, size_t __alignment = _S_max_align)
+         : 45   __attribute__((__returns_nonnull__,__alloc_size__(2),__alloc_align__(3)))
+         : 46   { return ::operator new(__bytes, do_allocate(__bytes, __alignment)); }
+    0.00 :   1933:   mov    $0x4,%edx
+    0.00 :   1938:   mov    $0x2ab980,%esi
+    0.00 :   193d:   mov    (%rdi),%rax
+    0.00 :   1940:   mov    %rbp,%r12
+    0.00 :   1943:   sub    %rbx,%r12
+    0.00 :   1946:   call   *0x10(%rax)
+    0.00 :   1949:   mov    %rax,%r14
+         : 54   {
+         : 55   _UninitDestroyGuard<_ForwardIterator, _Allocator>
+         : 56   __guard(__result, __alloc);
+         :
+         : 58   typedef __gnu_cxx::__alloc_traits<_Allocator> __traits;
+         : 59   for (; __first != __last; ++__first, (void)++__result)
+    0.00 :   194c:   cmp    %rbp,%rbx
+    0.00 :   194f:   je     197e <init(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)+0x7e>
+    0.00 :   1951:   mov    %rbx,%rax
+    0.00 :   1954:   mov    %r14,%rdx
+    0.00 :   1957:   nopw   0x0(%rax,%rax,1)
+         : 65   "types must not use any arguments to initialize the "
+         : 66   "array");
+         : 67   return ::new(__loc) _Tp[1]();
+         : 68   }
+         : 69   else
+         : 70   return ::new(__loc) _Tp(std::forward<_Args>(__args)...);
+    0.00 :   1960:   movdqu (%rax),%xmm0
+    0.00 :   1964:   add    $0x1c,%rax
+    0.00 :   1968:   add    $0x1c,%rdx
+    0.00 :   196c:   movups %xmm0,-0x1c(%rdx)
+    0.00 :   1970:   movdqu -0x10(%rax),%xmm0
+    0.00 :   1975:   movups %xmm0,-0x10(%rdx)
+    0.00 :   1979:   cmp    %rax,%rbp
+    0.00 :   197c:   jne    1960 <init(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)+0x60>
+         : 79   _M_get_Tp_allocator());
+         : 80   }
+         : 81   _GLIBCXX_ASAN_ANNOTATE_REINIT;
+         : 82   _M_deallocate(this->_M_impl._M_start,
+         : 83   this->_M_impl._M_end_of_storage
+         : 84   - this->_M_impl._M_start);
+    0.00 :   197e:   mov    0x8(%r13),%rsi
+         : 86   if (__p)
+    0.00 :   1982:   test   %rsi,%rsi
+    0.00 :   1985:   je     199d <init(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)+0x9d>
+         : 89   }
+         :
+         : 91   void
+         : 92   deallocate(_Tp* __p, size_t __n) noexcept
+         : 93   __attribute__((__nonnull__))
+         : 94   { _M_resource->deallocate(__p, __n * sizeof(_Tp), alignof(_Tp)); }
+    0.00 :   1987:   mov    0x0(%r13),%rdi
+    0.00 :   198b:   mov    0x18(%r13),%rdx
+         : 97   { return do_deallocate(__p, __bytes, __alignment); }
+    0.00 :   198f:   mov    $0x4,%ecx
+    0.00 :   1994:   mov    (%rdi),%rax
+    0.00 :   1997:   sub    %rsi,%rdx
+    0.00 :   199a:   call   *0x18(%rax)
+         : 102  this->_M_impl._M_start = __tmp;
+         : 103  this->_M_impl._M_finish = __tmp + __old_size;
+    0.00 :   199d:   add    %r14,%r12
+         : 105  this->_M_impl._M_start = __tmp;
+    0.00 :   19a0:   mov    %r14,0x8(%r13)
+         : 107  this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+    0.00 :   19a4:   add    $0x2ab980,%r14
+         : 109  this->_M_impl._M_finish = __tmp + __old_size;
+    0.00 :   19ab:   mov    %r12,0x10(%r13)
+         : 111  this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+    0.00 :   19af:   mov    %r14,0x18(%r13)
+    0.00 :   19b3:   mov    $0x186a0,%ebp
+    0.00 :   19b8:   jmp    19f7 <init(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)+0xf7>
+    0.00 :   19ba:   nopw   0x0(%rax,%rax,1)
+    0.00 :   19c0:   mov    0x28(%rsp),%eax
+    0.00 :   19c4:   movq   %xmm3,(%rbx)
+         : 118  if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+         : 119  {
+         : 120  _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+         : 121  _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+         : 122  std::forward<_Args>(__args)...);
+         : 123  ++this->_M_impl._M_finish;
+    0.00 :   19c8:   add    $0x1c,%rbx
+    0.00 :   19cc:   movq   %xmm2,-0x10(%rbx)
+    0.00 :   19d1:   mov    %eax,-0x14(%rbx)
+    0.00 :   19d4:   mov    0x38(%rsp),%eax
+    0.00 :   19d8:   movss  %xmm0,-0x4(%rbx)
+    0.00 :   19dd:   mov    %eax,-0x8(%rbx)
+    0.00 :   19e0:   movlps %xmm3,0x20(%rsp)
+    0.00 :   19e5:   mov    %rbx,0x10(%r13)
+    0.00 :   19e9:   movlps %xmm2,0x30(%rsp)
+         : 133  RTS_PROFILE_ZONE("Initialization");
+         :
+         : 135  units.reserve(maxUnits);
+         :
+         : 137  for (int i = 0; i < startingUnits; ++i) {
+    0.00 :   19ee:   sub    $0x1,%ebp
+    0.00 :   19f1:   je     1c09 <init(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)+0x309>
+         : 140  Position position{
+         : 141  .coordinates = {.x = randomFloat(0, 100), .y = randomFloat(0, 100)},
+    0.00 :   19f7:   movss  0x611(%rip),%xmm1        # 2010 <_IO_stdin_used+0x10>
+    0.00 :   19ff:   pxor   %xmm0,%xmm0
+         : 144  Position position{
+    0.00 :   1a03:   movl   $0x0,0x28(%rsp)
+         : 146  .coordinates = {.x = randomFloat(0, 100), .y = randomFloat(0, 100)},
+    0.00 :   1a0b:   call   1640 <randomFloat(float, float)>
+    0.00 :   1a10:   movss  0x5f8(%rip),%xmm1        # 2010 <_IO_stdin_used+0x10>
+    0.00 :   1a18:   movd   %xmm0,%ebx
+   65.29 :   1a1c:   pxor   %xmm0,%xmm0
+    0.00 :   1a20:   call   1640 <randomFloat(float, float)>
+         : 152  .surfaceId = 0};
+         :
+         : 154  Position destination{
+         : 155  .coordinates = {.x = randomFloat(0, 100), .y = randomFloat(0, 100)},
+    0.00 :   1a25:   movss  0x5e3(%rip),%xmm1        # 2010 <_IO_stdin_used+0x10>
+    0.00 :   1a2d:   movd   %ebx,%xmm3
+         : 158  Position destination{
+    0.00 :   1a31:   movl   $0x0,0x38(%rsp)
+    0.00 :   1a39:   unpcklps %xmm0,%xmm3
+         : 161  .coordinates = {.x = randomFloat(0, 100), .y = randomFloat(0, 100)},
+    0.00 :   1a3c:   pxor   %xmm0,%xmm0
+    0.00 :   1a40:   movlps %xmm3,0x8(%rsp)
+    0.00 :   1a45:   call   1640 <randomFloat(float, float)>
+    0.00 :   1a4a:   movss  0x5be(%rip),%xmm1        # 2010 <_IO_stdin_used+0x10>
+    0.00 :   1a52:   movd   %xmm0,%ebx
+    0.00 :   1a56:   pxor   %xmm0,%xmm0
+    0.00 :   1a5a:   call   1640 <randomFloat(float, float)>
+    0.00 :   1a5f:   movd   %ebx,%xmm2
+         : 170  .surfaceId = 0};
+         :
+         : 172  float speed = randomFloat(1, 5);
+   34.71 :   1a63:   movss  0x5a9(%rip),%xmm1        # 2014 <_IO_stdin_used+0x14>
+    0.00 :   1a6b:   unpcklps %xmm0,%xmm2
+    0.00 :   1a6e:   movss  0x5e2(%rip),%xmm0        # 2058 <typeinfo name for TrackingMemory+0x18>
+    0.00 :   1a76:   movlps %xmm2,(%rsp)
+    0.00 :   1a7a:   call   1640 <randomFloat(float, float)>
+         : 178  if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+    0.00 :   1a7f:   mov    0x10(%r13),%rbx
+    0.00 :   1a83:   cmp    0x18(%r13),%rbx
+    0.00 :   1a87:   movq   (%rsp),%xmm2
+    0.00 :   1a8c:   movq   0x8(%rsp),%xmm3
+    0.00 :   1a92:   jne    19c0 <init(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)+0xc0>
+         : 184  #if __cplusplus >= 201103L
+         : 185  template<typename _Tp, typename _Alloc>
+         : 186  template<typename... _Args>
+         : 187  _GLIBCXX20_CONSTEXPR
+         : 188  void
+         : 189  vector<_Tp, _Alloc>::
+    0.00 :   1a98:   mov    0x8(%r13),%r14
+         : 191  ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+    0.00 :   1a9c:   mov    %rbx,%rcx
+    0.00 :   1a9f:   movabs $0x6db6db6db6db6db7,%rdx
+    0.00 :   1aa9:   sub    %r14,%rcx
+    0.00 :   1aac:   mov    %rcx,%rax
+    0.00 :   1aaf:   sar    $0x2,%rax
+    0.00 :   1ab3:   imul   %rdx,%rax
+         : 198  // Called by _M_fill_insert, _M_insert_aux etc.
+         : 199  _GLIBCXX20_CONSTEXPR
+         : 200  size_type
+         : 201  _M_check_len(size_type __n, const char* __s) const
+         : 202  {
+         : 203  if (max_size() - size() < __n)
+    0.00 :   1ab7:   movabs $0x492492492492492,%rdx
+    0.00 :   1ac1:   cmp    %rdx,%rax
+    0.00 :   1ac4:   je     12ab <init(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&) [clone .cold]>
+         : 207  max(const _Tp& __a, const _Tp& __b)
+         : 208  {
+         : 209  // concept requirements
+         : 210  __glibcxx_function_requires(_LessThanComparableConcept<_Tp>)
+         : 211  //return  __a < __b ? __b : __a;
+         : 212  if (__a < __b)
+    0.00 :   1aca:   test   %rax,%rax
+    0.00 :   1acd:   mov    0x0(%r13),%rdi
+    0.00 :   1ad1:   mov    %rcx,(%rsp)
+         : 216  { return ::operator new(__bytes, do_allocate(__bytes, __alignment)); }
+    0.00 :   1ad5:   mov    $0x4,%edx
+    0.00 :   1ada:   mov    $0x1,%r12d
+    0.00 :   1ae0:   movss  %xmm0,0x1c(%rsp)
+    0.00 :   1ae6:   cmovne %rax,%r12
+    0.00 :   1aea:   movlps %xmm2,0x10(%rsp)
+    0.00 :   1aef:   movlps %xmm3,0x8(%rsp)
+         : 223  __throw_length_error(__N(__s));
+         :
+         : 225  const size_type __len = size() + (std::max)(size(), __n);
+    0.00 :   1af4:   add    %rax,%r12
+         : 227  return (__len < size() || __len > max_size()) ? max_size() : __len;
+    0.00 :   1af7:   movabs $0x492492492492492,%rax
+    0.00 :   1b01:   cmp    %rax,%r12
+    0.00 :   1b04:   cmova  %rax,%r12
+    0.00 :   1b08:   mov    (%rdi),%rax
+         : 232  return static_cast<_Tp*>(_M_resource->allocate(__n * sizeof(_Tp),
+    0.00 :   1b0b:   imul   $0x1c,%r12,%r12
+         : 234  { return ::operator new(__bytes, do_allocate(__bytes, __alignment)); }
+    0.00 :   1b0f:   mov    %r12,%rsi
+    0.00 :   1b12:   call   *0x10(%rax)
+         : 237  // [res.on.arguments]).
+         :
+         : 239  // If this throws, the existing elements are unchanged.
+         : 240  #if __cplusplus >= 201103L
+         : 241  _Alloc_traits::construct(this->_M_impl,
+         : 242  std::__to_address(__new_start + __elems),
+    0.00 :   1b15:   mov    (%rsp),%rcx
+    0.00 :   1b19:   mov    0x28(%rsp),%edx
+    0.00 :   1b1d:   movq   0x8(%rsp),%xmm3
+    0.00 :   1b23:   movq   0x10(%rsp),%xmm2
+    0.00 :   1b29:   mov    %rax,%r15
+    0.00 :   1b2c:   mov    %edx,0x8(%rax,%rcx,1)
+    0.00 :   1b30:   movss  0x1c(%rsp),%xmm0
+    0.00 :   1b36:   mov    0x38(%rsp),%edx
+    0.00 :   1b3a:   movlps %xmm3,0x20(%rsp)
+    0.00 :   1b3f:   movq   %xmm3,(%rax,%rcx,1)
+    0.00 :   1b44:   mov    %edx,0x14(%rax,%rcx,1)
+    0.00 :   1b48:   movlps %xmm2,0x30(%rsp)
+    0.00 :   1b4d:   movq   %xmm2,0xc(%rax,%rcx,1)
+    0.00 :   1b53:   movss  %xmm0,0x18(%rax,%rcx,1)
+    0.00 :   1b59:   cmp    %r14,%rbx
+    0.00 :   1b5c:   je     1c20 <init(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)+0x320>
+    0.00 :   1b62:   mov    %r14,%rax
+    0.00 :   1b65:   mov    %r15,%rdx
+    0.00 :   1b68:   xchg   %ax,%ax
+    0.00 :   1b6a:   data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   1b75:   data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   1b80:   movdqu (%rax),%xmm0
+    0.00 :   1b84:   add    $0x1c,%rax
+    0.00 :   1b88:   add    $0x1c,%rdx
+    0.00 :   1b8c:   movups %xmm0,-0x1c(%rdx)
+    0.00 :   1b90:   movdqu -0x10(%rax),%xmm0
+    0.00 :   1b95:   movups %xmm0,-0x10(%rdx)
+    0.00 :   1b99:   cmp    %rax,%rbx
+    0.00 :   1b9c:   jne    1b80 <init(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)+0x280>
+    0.00 :   1b9e:   movabs $0x2db6db6db6db6db7,%rax
+    0.00 :   1ba8:   sub    $0x1c,%rbx
+    0.00 :   1bac:   sub    %r14,%rbx
+    0.00 :   1baf:   shr    $0x2,%rbx
+    0.00 :   1bb3:   imul   %rax,%rbx
+    0.00 :   1bb7:   movabs $0x3fffffffffffffff,%rax
+    0.00 :   1bc1:   and    %rax,%rbx
+    0.00 :   1bc4:   add    $0x1,%rbx
+    0.00 :   1bc8:   imul   $0x1c,%rbx,%rbx
+    0.00 :   1bcc:   add    %r15,%rbx
+         :
+         : 283  __new_finish = std::__uninitialized_move_if_noexcept_a(
+         : 284  __old_start, __old_finish,
+         : 285  __new_start, _M_get_Tp_allocator());
+         :
+         : 287  ++__new_finish;
+    0.00 :   1bcf:   add    $0x1c,%rbx
+         : 289  if (_M_storage)
+    0.00 :   1bd3:   test   %r14,%r14
+    0.00 :   1bd6:   je     1bf1 <init(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)+0x2f1>
+         : 292  { _M_resource->deallocate(__p, __n * sizeof(_Tp), alignof(_Tp)); }
+    0.00 :   1bd8:   mov    0x0(%r13),%rdi
+         : 294  // New storage has been fully initialized, destroy the old elements.
+         : 295  __guard_elts._M_first = __old_start;
+         : 296  __guard_elts._M_last = __old_finish;
+         : 297  }
+         : 298  __guard._M_storage = __old_start;
+         : 299  __guard._M_len = this->_M_impl._M_end_of_storage - __old_start;
+    0.00 :   1bdc:   mov    0x18(%r13),%rdx
+         : 301  { return do_deallocate(__p, __bytes, __alignment); }
+    0.00 :   1be0:   mov    $0x4,%ecx
+    0.00 :   1be5:   mov    %r14,%rsi
+    0.00 :   1be8:   mov    (%rdi),%rax
+    0.00 :   1beb:   sub    %r14,%rdx
+    0.00 :   1bee:   call   *0x18(%rax)
+         : 307  }
+         : 308  // deallocate should be called before assignments to _M_impl,
+         : 309  // to avoid call-clobbering
+         :
+         : 311  this->_M_impl._M_start = __new_start;
+    0.00 :   1bf1:   mov    %r15,0x8(%r13)
+         : 313  this->_M_impl._M_finish = __new_finish;
+         : 314  this->_M_impl._M_end_of_storage = __new_start + __len;
+    0.00 :   1bf5:   add    %r12,%r15
+         : 316  this->_M_impl._M_finish = __new_finish;
+    0.00 :   1bf8:   mov    %rbx,0x10(%r13)
+         : 318  this->_M_impl._M_end_of_storage = __new_start + __len;
+    0.00 :   1bfc:   mov    %r15,0x18(%r13)
+         : 320  for (int i = 0; i < startingUnits; ++i) {
+    0.00 :   1c00:   sub    $0x1,%ebp
+    0.00 :   1c03:   jne    19f7 <init(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)+0xf7>
+         :
+         : 324  units.emplace_back(position, destination, speed);
+         : 325  }
+         : 326  }
+    0.00 :   1c09:   add    $0x48,%rsp
+    0.00 :   1c0d:   pop    %rbx
+    0.00 :   1c0e:   pop    %rbp
+    0.00 :   1c0f:   pop    %r12
+    0.00 :   1c11:   pop    %r13
+    0.00 :   1c13:   pop    %r14
+    0.00 :   1c15:   pop    %r15
+    0.00 :   1c17:   ret
+    0.00 :   1c18:   nopl   0x0(%rax,%rax,1)
+    0.00 :   1c20:   mov    %rax,%rbx
+    0.00 :   1c23:   jmp    1bcf <init(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)+0x2cf>
+ Percent |	Source code & Disassembly of ld-linux-x86-64.so.2 for cpu_core/cycles/u (2 samples, percent: local period)
+--------------------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3    Disassembly of section .text:
+         :
+         : 5    000000000000c600 <_dl_lookup_symbol_x>:
+    0.00 :   c600:   endbr64
+    0.00 :   c604:   push   %rbp
+    0.00 :   c605:   mov    %rsp,%rbp
+    0.00 :   c608:   push   %r15
+    0.00 :   c60a:   push   %r14
+    0.00 :   c60c:   push   %r13
+    0.00 :   c60e:   mov    %rdx,%r13
+    0.00 :   c611:   push   %r12
+    0.00 :   c613:   mov    %r8,%r12
+    0.00 :   c616:   push   %rbx
+    0.00 :   c617:   mov    %rdi,%rbx
+    0.00 :   c61a:   sub    $0x98,%rsp
+    0.00 :   c621:   movzbl (%rdi),%eax
+   51.20 :   c624:   mov    %rsi,-0x80(%rbp)
+    0.00 :   c628:   mov    %rcx,-0x98(%rbp)
+    0.00 :   c62f:   mov    %r9d,-0x88(%rbp)
+    0.00 :   c636:   test   %eax,%eax
+    0.00 :   c638:   je     c8a0 <_dl_lookup_symbol_x+0x2a0>
+    0.00 :   c63e:   mov    %rdi,%rcx
+    0.00 :   c641:   mov    $0x1505,%r15d
+    0.00 :   c647:   nopw   0x0(%rax,%rax,1)
+    0.00 :   c650:   movzbl 0x1(%rcx),%edx
+   48.80 :   c654:   test   %edx,%edx
+    0.00 :   c656:   je     c868 <_dl_lookup_symbol_x+0x268>
+    0.00 :   c65c:   imul   $0x441,%r15d,%r15d
+    0.00 :   c663:   add    %eax,%edx
+    0.00 :   c665:   add    $0x2,%rcx
+    0.00 :   c669:   shl    $0x5,%eax
+    0.00 :   c66c:   add    %edx,%eax
+    0.00 :   c66e:   add    %eax,%r15d
+    0.00 :   c671:   movzbl (%rcx),%eax
+    0.00 :   c674:   test   %eax,%eax
+    0.00 :   c676:   jne    c650 <_dl_lookup_symbol_x+0x50>
+    0.00 :   c678:   mov    $0xffffffff,%eax
+    0.00 :   c67d:   pxor   %xmm0,%xmm0
+    0.00 :   c681:   addq   $0x1,0x3110f(%rip)        # 3d798 <_rtld_global+0x798>
+    0.00 :   c689:   mov    %rax,-0x68(%rbp)
+    0.00 :   c68d:   movaps %xmm0,-0x60(%rbp)
+    0.00 :   c691:   test   %r12,%r12
+    0.00 :   c694:   je     c6a0 <_dl_lookup_symbol_x+0xa0>
+    0.00 :   c696:   testb  $0x2,0x10(%rbp)
+    0.00 :   c69a:   jne    145c <_dl_lookup_symbol_x.cold>
+    0.00 :   c6a0:   mov    -0x98(%rbp),%rax
+    0.00 :   c6a7:   mov    (%rax),%r9
+    0.00 :   c6aa:   cmpq   $0x0,0x18(%rbp)
+    0.00 :   c6af:   jne    c8b0 <_dl_lookup_symbol_x+0x2b0>
+    0.00 :   c6b5:   xor    %edx,%edx
+    0.00 :   c6b7:   test   %r9,%r9
+    0.00 :   c6ba:   je     c8e0 <_dl_lookup_symbol_x+0x2e0>
+    0.00 :   c6c0:   mov    -0x98(%rbp),%r14
+    0.00 :   c6c7:   lea    -0x60(%rbp),%rdi
+    0.00 :   c6cb:   mov    %r13,%rsi
+    0.00 :   c6ce:   mov    %rdx,%rax
+    0.00 :   c6d1:   mov    %rdi,-0x90(%rbp)
+    0.00 :   c6d8:   lea    -0x68(%rbp),%rdi
+    0.00 :   c6dc:   mov    %r14,%r13
+    0.00 :   c6df:   mov    %rdi,-0x78(%rbp)
+    0.00 :   c6e3:   mov    %rsi,%r14
+    0.00 :   c6e6:   mov    %rdx,-0xa0(%rbp)
+    0.00 :   c6ed:   jmp    c6ff <_dl_lookup_symbol_x+0xff>
+    0.00 :   c6ef:   nop
+    0.00 :   c6f0:   mov    0x8(%r13),%r9
+    0.00 :   c6f4:   add    $0x8,%r13
+    0.00 :   c6f8:   xor    %eax,%eax
+    0.00 :   c6fa:   test   %r9,%r9
+    0.00 :   c6fd:   je     c734 <_dl_lookup_symbol_x+0x134>
+    0.00 :   c6ff:   mov    -0x88(%rbp),%edi
+    0.00 :   c705:   mov    (%r14),%rcx
+    0.00 :   c708:   push   -0x80(%rbp)
+    0.00 :   c70b:   mov    -0x90(%rbp),%r8
+    0.00 :   c712:   push   %rdi
+    0.00 :   c713:   mov    0x10(%rbp),%esi
+    0.00 :   c716:   mov    %rbx,%rdi
+    0.00 :   c719:   push   0x18(%rbp)
+    0.00 :   c71c:   mov    -0x78(%rbp),%rdx
+    0.00 :   c720:   push   %rsi
+    0.00 :   c721:   mov    %r15d,%esi
+    0.00 :   c724:   push   %r12
+    0.00 :   c726:   push   %rax
+    0.00 :   c727:   call   ba10 <do_lookup_x>
+    0.00 :   c72c:   add    $0x30,%rsp
+    0.00 :   c730:   test   %eax,%eax
+    0.00 :   c732:   je     c6f0 <_dl_lookup_symbol_x+0xf0>
+    0.00 :   c734:   mov    -0xa0(%rbp),%rdx
+    0.00 :   c73b:   mov    %r14,%r13
+    0.00 :   c73e:   cmpq   $0x0,-0x60(%rbp)
+    0.00 :   c743:   je     c8e0 <_dl_lookup_symbol_x+0x2e0>
+    0.00 :   c749:   mov    (%r14),%rcx
+    0.00 :   c74c:   test   %rcx,%rcx
+    0.00 :   c74f:   je     c75b <_dl_lookup_symbol_x+0x15b>
+    0.00 :   c751:   movzbl 0x5(%rcx),%eax
+    0.00 :   c755:   not    %eax
+    0.00 :   c757:   test   $0x3,%al
+    0.00 :   c759:   je     c7b0 <_dl_lookup_symbol_x+0x1b0>
+    0.00 :   c75b:   mov    -0x58(%rbp),%r14
+    0.00 :   c75f:   xor    %r9d,%r9d
+    0.00 :   c762:   movzbl 0x354(%r14),%eax
+    0.00 :   c76a:   and    $0x3,%eax
+    0.00 :   c76d:   cmp    $0x2,%al
+    0.00 :   c76f:   je     ca02 <_dl_lookup_symbol_x+0x402>
+    0.00 :   c775:   mov    0x414(%r14),%esi
+    0.00 :   c77c:   test   %esi,%esi
+    0.00 :   c77e:   je     c9f2 <_dl_lookup_symbol_x+0x3f2>
+    0.00 :   c784:   testb  $0x4,0x30335(%rip)        # 3cac0 <_rtld_global_ro>
+    0.00 :   c78b:   jne    c97b <_dl_lookup_symbol_x+0x37b>
+    0.00 :   c791:   mov    -0x60(%rbp),%rax
+    0.00 :   c795:   mov    %rax,0x0(%r13)
+    0.00 :   c799:   lea    -0x28(%rbp),%rsp
+    0.00 :   c79d:   mov    %r14,%rax
+    0.00 :   c7a0:   pop    %rbx
+    0.00 :   c7a1:   pop    %r12
+    0.00 :   c7a3:   pop    %r13
+    0.00 :   c7a5:   pop    %r14
+    0.00 :   c7a7:   pop    %r15
+    0.00 :   c7a9:   pop    %rbp
+    0.00 :   c7aa:   ret
+    0.00 :   c7ab:   nopl   0x0(%rax,%rax,1)
+    0.00 :   c7b0:   cmpl   $0x1,-0x88(%rbp)
+    0.00 :   c7b7:   je     c87a <_dl_lookup_symbol_x+0x27a>
+    0.00 :   c7bd:   mov    -0x98(%rbp),%r14
+    0.00 :   c7c4:   pxor   %xmm0,%xmm0
+    0.00 :   c7c8:   lea    -0x50(%rbp),%rdi
+    0.00 :   c7cc:   movaps %xmm0,-0x50(%rbp)
+    0.00 :   c7d0:   mov    (%r14),%r9
+    0.00 :   c7d3:   test   %r9,%r9
+    0.00 :   c7d6:   je     cc18 <_dl_lookup_symbol_x+0x618>
+    0.00 :   c7dc:   mov    %r15d,-0x90(%rbp)
+    0.00 :   c7e3:   mov    0x10(%rbp),%r15d
+    0.00 :   c7e7:   mov    %rdi,-0xa0(%rbp)
+    0.00 :   c7ee:   jmp    c803 <_dl_lookup_symbol_x+0x203>
+    0.00 :   c7f0:   mov    0x8(%r14),%r9
+    0.00 :   c7f4:   add    $0x8,%r14
+    0.00 :   c7f8:   xor    %edx,%edx
+    0.00 :   c7fa:   test   %r9,%r9
+    0.00 :   c7fd:   je     c830 <_dl_lookup_symbol_x+0x230>
+    0.00 :   c7ff:   mov    0x0(%r13),%rcx
+    0.00 :   c803:   push   $0x0
+    0.00 :   c805:   mov    -0xa0(%rbp),%r8
+    0.00 :   c80c:   mov    %rbx,%rdi
+    0.00 :   c80f:   push   $0x1
+    0.00 :   c811:   mov    -0x90(%rbp),%esi
+    0.00 :   c817:   push   0x18(%rbp)
+    0.00 :   c81a:   push   %r15
+    0.00 :   c81c:   push   %r12
+    0.00 :   c81e:   push   %rdx
+    0.00 :   c81f:   mov    -0x78(%rbp),%rdx
+    0.00 :   c823:   call   ba10 <do_lookup_x>
+    0.00 :   c828:   add    $0x30,%rsp
+    0.00 :   c82c:   test   %eax,%eax
+    0.00 :   c82e:   je     c7f0 <_dl_lookup_symbol_x+0x1f0>
+    0.00 :   c830:   cmpq   $0x0,-0x50(%rbp)
+    0.00 :   c835:   je     cc18 <_dl_lookup_symbol_x+0x618>
+    0.00 :   c83b:   mov    -0x80(%rbp),%rdi
+    0.00 :   c83f:   cmp    %rdi,-0x48(%rbp)
+    0.00 :   c843:   je     cc18 <_dl_lookup_symbol_x+0x618>
+    0.00 :   c849:   mov    0x0(%r13),%rax
+    0.00 :   c84d:   mov    %rdi,-0x58(%rbp)
+    0.00 :   c851:   mov    %rdi,%r14
+    0.00 :   c854:   mov    %rax,-0x60(%rbp)
+    0.00 :   c858:   mov    $0x1,%r9d
+    0.00 :   c85e:   jmp    c762 <_dl_lookup_symbol_x+0x162>
+    0.00 :   c863:   nopl   0x0(%rax,%rax,1)
+    0.00 :   c868:   add    %r15d,%eax
+    0.00 :   c86b:   mov    %r15d,%esi
+    0.00 :   c86e:   shl    $0x5,%esi
+    0.00 :   c871:   lea    (%rax,%rsi,1),%r15d
+    0.00 :   c875:   jmp    c678 <_dl_lookup_symbol_x+0x78>
+    0.00 :   c87a:   mov    -0x80(%rbp),%rax
+    0.00 :   c87e:   cmp    %rax,-0x58(%rbp)
+    0.00 :   c882:   je     c88c <_dl_lookup_symbol_x+0x28c>
+    0.00 :   c884:   mov    %rcx,-0x60(%rbp)
+    0.00 :   c888:   mov    %rax,-0x58(%rbp)
+    0.00 :   c88c:   mov    -0x80(%rbp),%r14
+    0.00 :   c890:   mov    $0x1,%r9d
+    0.00 :   c896:   jmp    c775 <_dl_lookup_symbol_x+0x175>
+    0.00 :   c89b:   nopl   0x0(%rax,%rax,1)
+    0.00 :   c8a0:   mov    $0x1505,%r15d
+    0.00 :   c8a6:   jmp    c678 <_dl_lookup_symbol_x+0x78>
+    0.00 :   c8ab:   nopl   0x0(%rax,%rax,1)
+    0.00 :   c8b0:   mov    (%r9),%rax
+    0.00 :   c8b3:   xor    %edx,%edx
+    0.00 :   c8b5:   mov    (%rax),%rsi
+    0.00 :   c8b8:   cmp    %rsi,0x18(%rbp)
+    0.00 :   c8bc:   je     c6c0 <_dl_lookup_symbol_x+0xc0>
+    0.00 :   c8c2:   mov    0x18(%rbp),%rcx
+    0.00 :   c8c6:   cs nopw 0x0(%rax,%rax,1)
+    0.00 :   c8d0:   add    $0x1,%rdx
+    0.00 :   c8d4:   cmp    %rcx,(%rax,%rdx,8)
+    0.00 :   c8d8:   jne    c8d0 <_dl_lookup_symbol_x+0x2d0>
+    0.00 :   c8da:   jmp    c6c0 <_dl_lookup_symbol_x+0xc0>
+    0.00 :   c8df:   nop
+    0.00 :   c8e0:   mov    0x0(%r13),%rax
+    0.00 :   c8e4:   test   %rax,%rax
+    0.00 :   c8e7:   je     c8f4 <_dl_lookup_symbol_x+0x2f4>
+    0.00 :   c8e9:   movzbl 0x4(%rax),%eax
+    0.00 :   c8ed:   shr    $0x4,%al
+    0.00 :   c8f0:   cmp    $0x2,%al
+    0.00 :   c8f2:   je     c96b <_dl_lookup_symbol_x+0x36b>
+    0.00 :   c8f4:   testb  $0x1,0x301c6(%rip)        # 3cac1 <_rtld_global_ro+0x1>
+    0.00 :   c8fb:   jne    c96b <_dl_lookup_symbol_x+0x36b>
+    0.00 :   c8fd:   mov    -0x80(%rbp),%rax
+    0.00 :   c901:   test   %rax,%rax
+    0.00 :   c904:   je     cc95 <_dl_lookup_symbol_x+0x695>
+    0.00 :   c90a:   mov    0x8(%rax),%rsi
+    0.00 :   c90e:   movzbl (%rsi),%eax
+    0.00 :   c911:   test   %r12,%r12
+    0.00 :   c914:   je     ccb3 <_dl_lookup_symbol_x+0x6b3>
+    0.00 :   c91a:   mov    (%r12),%r9
+    0.00 :   c91e:   lea    0x267cf(%rip),%rdx        # 330f4 <__PRETTY_FUNCTION__.2+0x5a1>
+    0.00 :   c925:   lea    0x257cf(%rip),%r8        # 320fb <_sys_errname+0x95b>
+    0.00 :   c92c:   test   %r9,%r9
+    0.00 :   c92f:   cmove  %rdx,%r9
+    0.00 :   c933:   test   %al,%al
+    0.00 :   c935:   je     cc78 <_dl_lookup_symbol_x+0x678>
+    0.00 :   c93b:   mov    %rbx,%rcx
+    0.00 :   c93e:   lea    0x257de(%rip),%rdx        # 32123 <_sys_errname+0x983>
+    0.00 :   c945:   lea    -0x50(%rbp),%rdi
+    0.00 :   c949:   xor    %eax,%eax
+    0.00 :   c94b:   call   4c60 <_dl_exception_create_format>
+    0.00 :   c950:   xor    %edi,%edi
+    0.00 :   c952:   lea    0x257e3(%rip),%rdx        # 3213c <_sys_errname+0x99c>
+    0.00 :   c959:   lea    -0x50(%rbp),%rsi
+    0.00 :   c95d:   call   22c0 <_dl_signal_cexception>
+    0.00 :   c962:   lea    -0x50(%rbp),%rdi
+    0.00 :   c966:   call   50b0 <_dl_exception_free>
+    0.00 :   c96b:   movq   $0x0,0x0(%r13)
+    0.00 :   c973:   xor    %r14d,%r14d
+    0.00 :   c976:   jmp    c799 <_dl_lookup_symbol_x+0x199>
+    0.00 :   c97b:   mov    -0x80(%rbp),%rax
+    0.00 :   c97f:   mov    0x8(%r14),%rcx
+    0.00 :   c983:   test   %r9d,%r9d
+    0.00 :   c986:   lea    0x25779(%rip),%rdx        # 32106 <_sys_errname+0x966>
+    0.00 :   c98d:   mov    0x30(%r14),%r8
+    0.00 :   c991:   mov    0x8(%rax),%rsi
+    0.00 :   c995:   lea    0x25774(%rip),%rax        # 32110 <_sys_errname+0x970>
+    0.00 :   c99c:   cmovne %rdx,%rax
+    0.00 :   c9a0:   cmpb   $0x0,(%rcx)
+    0.00 :   c9a3:   je     cc3e <_dl_lookup_symbol_x+0x63e>
+    0.00 :   c9a9:   mov    -0x80(%rbp),%rdi
+    0.00 :   c9ad:   mov    0x30(%rdi),%rdx
+    0.00 :   c9b1:   cmpb   $0x0,(%rsi)
+    0.00 :   c9b4:   je     cc21 <_dl_lookup_symbol_x+0x621>
+    0.00 :   c9ba:   sub    $0x8,%rsp
+    0.00 :   c9be:   mov    %rax,%r9
+    0.00 :   c9c1:   lea    0x27c38(%rip),%rdi        # 34600 <__PRETTY_FUNCTION__.9+0x2a0>
+    0.00 :   c9c8:   xor    %eax,%eax
+    0.00 :   c9ca:   push   %rbx
+    0.00 :   c9cb:   call   fe30 <_dl_debug_printf>
+    0.00 :   c9d0:   pop    %rdx
+    0.00 :   c9d1:   pop    %rcx
+    0.00 :   c9d2:   test   %r12,%r12
+    0.00 :   c9d5:   je     cc5b <_dl_lookup_symbol_x+0x65b>
+    0.00 :   c9db:   mov    (%r12),%rsi
+    0.00 :   c9df:   lea    0x2576a(%rip),%rdi        # 32150 <_sys_errname+0x9b0>
+    0.00 :   c9e6:   xor    %eax,%eax
+    0.00 :   c9e8:   call   fed0 <_dl_debug_printf_c>
+    0.00 :   c9ed:   jmp    c791 <_dl_lookup_symbol_x+0x191>
+    0.00 :   c9f2:   movl   $0x1,0x414(%r14)
+    0.00 :   c9fd:   jmp    c784 <_dl_lookup_symbol_x+0x184>
+    0.00 :   ca02:   testb  $0x1,0x10(%rbp)
+    0.00 :   ca06:   je     c775 <_dl_lookup_symbol_x+0x175>
+    0.00 :   ca0c:   cmp    %r14,-0x80(%rbp)
+    0.00 :   ca10:   je     c775 <_dl_lookup_symbol_x+0x175>
+    0.00 :   ca16:   cmpb   $0x0,0x357(%r14)
+    0.00 :   ca1e:   jne    c775 <_dl_lookup_symbol_x+0x175>
+    0.00 :   ca24:   mov    0x10(%rbp),%eax
+    0.00 :   ca27:   and    $0x8,%eax
+    0.00 :   ca2a:   mov    %eax,-0xa0(%rbp)
+    0.00 :   ca30:   je     ca40 <_dl_lookup_symbol_x+0x440>
+    0.00 :   ca32:   cmpb   $0x0,0x358(%r14)
+    0.00 :   ca3a:   jne    c775 <_dl_lookup_symbol_x+0x175>
+    0.00 :   ca40:   mov    -0x80(%rbp),%rax
+    0.00 :   ca44:   mov    0x408(%rax),%rsi
+    0.00 :   ca4b:   mov    %rsi,-0xa8(%rbp)
+    0.00 :   ca52:   mov    0x400(%rax),%r15
+    0.00 :   ca59:   test   %r15,%r15
+    0.00 :   ca5c:   je     ca80 <_dl_lookup_symbol_x+0x480>
+    0.00 :   ca5e:   mov    (%r15),%rax
+    0.00 :   ca61:   test   %rax,%rax
+    0.00 :   ca64:   je     ca80 <_dl_lookup_symbol_x+0x480>
+    0.00 :   ca66:   xor    %edx,%edx
+    0.00 :   ca68:   cmp    %r14,%rax
+    0.00 :   ca6b:   je     c775 <_dl_lookup_symbol_x+0x175>
+    0.00 :   ca71:   lea    0x1(%rdx),%eax
+    0.00 :   ca74:   mov    %rax,%rdx
+    0.00 :   ca77:   mov    (%r15,%rax,8),%rax
+    0.00 :   ca7b:   test   %rax,%rax
+    0.00 :   ca7e:   jne    ca68 <_dl_lookup_symbol_x+0x468>
+    0.00 :   ca80:   mov    -0xa8(%rbp),%rax
+    0.00 :   ca87:   test   %rax,%rax
+    0.00 :   ca8a:   je     cd0c <_dl_lookup_symbol_x+0x70c>
+    0.00 :   ca90:   mov    (%rax),%r8d
+    0.00 :   ca93:   test   %r8d,%r8d
+    0.00 :   ca96:   je     cab5 <_dl_lookup_symbol_x+0x4b5>
+    0.00 :   ca98:   add    $0x8,%rax
+    0.00 :   ca9c:   mov    %r8d,%ecx
+    0.00 :   ca9f:   lea    (%rax,%rcx,8),%rdx
+    0.00 :   caa3:   cmp    %r14,(%rax)
+    0.00 :   caa6:   je     c775 <_dl_lookup_symbol_x+0x175>
+    0.00 :   caac:   add    $0x8,%rax
+    0.00 :   cab0:   cmp    %rax,%rdx
+    0.00 :   cab3:   jne    caa3 <_dl_lookup_symbol_x+0x4a3>
+    0.00 :   cab5:   mov    0x4b0(%r14),%rax
+    0.00 :   cabc:   mov    %rax,-0xb0(%rbp)
+    0.00 :   cac3:   mov    0x10(%rbp),%eax
+    0.00 :   cac6:   and    $0x4,%eax
+    0.00 :   cac9:   mov    %eax,-0x90(%rbp)
+    0.00 :   cacf:   jne    cfa4 <_dl_lookup_symbol_x+0x9a4>
+    0.00 :   cad5:   lea    0x30c2c(%rip),%rax        # 3d708 <_rtld_global+0x708>
+    0.00 :   cadc:   mov    %r8d,-0xb4(%rbp)
+    0.00 :   cae3:   mov    %r9d,-0xa8(%rbp)
+    0.00 :   caea:   mov    %rax,%rdi
+    0.00 :   caed:   mov    %rax,-0x78(%rbp)
+    0.00 :   caf1:   call   *0x2ff69(%rip)        # 3ca60 <___rtld_mutex_lock>
+    0.00 :   caf7:   mov    -0xa8(%rbp),%r9d
+    0.00 :   cafe:   mov    -0xb4(%rbp),%r8d
+    0.00 :   cb05:   mov    %r14,%r10
+    0.00 :   cb08:   mov    -0x80(%rbp),%rax
+    0.00 :   cb0c:   lea    0x304ed(%rip),%rcx        # 3d000 <_rtld_global>
+    0.00 :   cb13:   mov    0x30(%rax),%rdx
+    0.00 :   cb17:   imul   $0x70,%rdx,%rax
+    0.00 :   cb1b:   mov    (%rcx,%rax,1),%rax
+    0.00 :   cb1f:   test   %rax,%rax
+    0.00 :   cb22:   jne    cb3d <_dl_lookup_symbol_x+0x53d>
+    0.00 :   cb24:   jmp    ccc2 <_dl_lookup_symbol_x+0x6c2>
+    0.00 :   cb29:   nopl   0x0(%rax)
+    0.00 :   cb30:   mov    0x18(%rax),%rax
+    0.00 :   cb34:   test   %rax,%rax
+    0.00 :   cb37:   je     ccc2 <_dl_lookup_symbol_x+0x6c2>
+    0.00 :   cb3d:   cmp    %r10,%rax
+    0.00 :   cb40:   jne    cb30 <_dl_lookup_symbol_x+0x530>
+    0.00 :   cb42:   test   %rax,%rax
+    0.00 :   cb45:   je     ccc2 <_dl_lookup_symbol_x+0x6c2>
+    0.00 :   cb4b:   mov    -0xb0(%rbp),%rax
+    0.00 :   cb52:   cmp    0x4b0(%r10),%rax
+    0.00 :   cb59:   jne    ccc2 <_dl_lookup_symbol_x+0x6c2>
+    0.00 :   cb5f:   cmpb   $0x0,0x357(%r10)
+    0.00 :   cb67:   jne    cbd9 <_dl_lookup_symbol_x+0x5d9>
+    0.00 :   cb69:   cmpl   $0x0,-0xa0(%rbp)
+    0.00 :   cb70:   je     cb7c <_dl_lookup_symbol_x+0x57c>
+    0.00 :   cb72:   cmpb   $0x0,0x358(%r10)
+    0.00 :   cb7a:   jne    cbd9 <_dl_lookup_symbol_x+0x5d9>
+    0.00 :   cb7c:   mov    -0x80(%rbp),%rax
+    0.00 :   cb80:   movzbl 0x354(%rax),%eax
+    0.00 :   cb87:   mov    %al,-0x88(%rbp)
+    0.00 :   cb8d:   and    $0x3,%eax
+    0.00 :   cb90:   cmp    $0x2,%al
+    0.00 :   cb92:   jne    cdca <_dl_lookup_symbol_x+0x7ca>
+    0.00 :   cb98:   mov    -0x80(%rbp),%rax
+    0.00 :   cb9c:   mov    0x410(%rax),%eax
+    0.00 :   cba2:   cmp    %eax,%r8d
+    0.00 :   cba5:   jae    cd14 <_dl_lookup_symbol_x+0x714>
+    0.00 :   cbab:   mov    -0x80(%rbp),%rsi
+    0.00 :   cbaf:   mov    %r8d,%edx
+    0.00 :   cbb2:   add    $0x1,%r8d
+    0.00 :   cbb6:   mov    0x408(%rsi),%rax
+    0.00 :   cbbd:   mov    %r10,0x8(%rax,%rdx,8)
+    0.00 :   cbc2:   mov    0x408(%rsi),%rax
+    0.00 :   cbc9:   mov    %r8d,(%rax)
+    0.00 :   cbcc:   testb  $0x40,0x2feed(%rip)        # 3cac0 <_rtld_global_ro>
+    0.00 :   cbd3:   jne    cf41 <_dl_lookup_symbol_x+0x941>
+    0.00 :   cbd9:   mov    %r9d,-0x88(%rbp)
+    0.00 :   cbe0:   mov    -0x78(%rbp),%rdi
+    0.00 :   cbe4:   call   *0x2fe6e(%rip)        # 3ca58 <___rtld_mutex_unlock>
+    0.00 :   cbea:   mov    -0x90(%rbp),%r9d
+    0.00 :   cbf1:   test   %r9d,%r9d
+    0.00 :   cbf4:   mov    -0x88(%rbp),%r9d
+    0.00 :   cbfb:   je     c775 <_dl_lookup_symbol_x+0x175>
+    0.00 :   cc01:   movl   $0x1,%fs:0x1c
+    0.00 :   cc0d:   jmp    c775 <_dl_lookup_symbol_x+0x175>
+    0.00 :   cc12:   nopw   0x0(%rax,%rax,1)
+    0.00 :   cc18:   mov    -0x58(%rbp),%r14
+    0.00 :   cc1c:   jmp    c858 <_dl_lookup_symbol_x+0x258>
+    0.00 :   cc21:   mov    0x2fe70(%rip),%rsi        # 3ca98 <_dl_argv>
+    0.00 :   cc28:   lea    0x2514f(%rip),%rdi        # 31d7e <_sys_errname+0x5de>
+    0.00 :   cc2f:   mov    (%rsi),%rsi
+    0.00 :   cc32:   test   %rsi,%rsi
+    0.00 :   cc35:   cmove  %rdi,%rsi
+    0.00 :   cc39:   jmp    c9ba <_dl_lookup_symbol_x+0x3ba>
+    0.00 :   cc3e:   mov    0x2fe53(%rip),%rdx        # 3ca98 <_dl_argv>
+    0.00 :   cc45:   mov    (%rdx),%rcx
+    0.00 :   cc48:   lea    0x2512f(%rip),%rdx        # 31d7e <_sys_errname+0x5de>
+    0.00 :   cc4f:   test   %rcx,%rcx
+    0.00 :   cc52:   cmove  %rdx,%rcx
+    0.00 :   cc56:   jmp    c9a9 <_dl_lookup_symbol_x+0x3a9>
+    0.00 :   cc5b:   lea    0x26491(%rip),%rdi        # 330f3 <__PRETTY_FUNCTION__.2+0x5a0>
+    0.00 :   cc62:   xor    %eax,%eax
+    0.00 :   cc64:   call   fed0 <_dl_debug_printf_c>
+    0.00 :   cc69:   jmp    c791 <_dl_lookup_symbol_x+0x191>
+    0.00 :   cc6e:   lea    0x2647f(%rip),%r8        # 330f4 <__PRETTY_FUNCTION__.2+0x5a1>
+    0.00 :   cc75:   mov    %r8,%r9
+    0.00 :   cc78:   mov    0x2fe19(%rip),%rax        # 3ca98 <_dl_argv>
+    0.00 :   cc7f:   mov    (%rax),%rsi
+    0.00 :   cc82:   lea    0x250f5(%rip),%rax        # 31d7e <_sys_errname+0x5de>
+    0.00 :   cc89:   test   %rsi,%rsi
+    0.00 :   cc8c:   cmove  %rax,%rsi
+    0.00 :   cc90:   jmp    c93b <_dl_lookup_symbol_x+0x33b>
+    0.00 :   cc95:   test   %r12,%r12
+    0.00 :   cc98:   je     cc6e <_dl_lookup_symbol_x+0x66e>
+    0.00 :   cc9a:   mov    (%r12),%r9
+    0.00 :   cc9e:   lea    0x25456(%rip),%r8        # 320fb <_sys_errname+0x95b>
+    0.00 :   cca5:   test   %r9,%r9
+    0.00 :   cca8:   jne    cc78 <_dl_lookup_symbol_x+0x678>
+    0.00 :   ccaa:   lea    0x26443(%rip),%r9        # 330f4 <__PRETTY_FUNCTION__.2+0x5a1>
+    0.00 :   ccb1:   jmp    cc78 <_dl_lookup_symbol_x+0x678>
+    0.00 :   ccb3:   lea    0x2643a(%rip),%r8        # 330f4 <__PRETTY_FUNCTION__.2+0x5a1>
+    0.00 :   ccba:   mov    %r8,%r9
+    0.00 :   ccbd:   jmp    c933 <_dl_lookup_symbol_x+0x333>
+    0.00 :   ccc2:   mov    -0x78(%rbp),%rdi
+    0.00 :   ccc6:   call   *0x2fd8c(%rip)        # 3ca58 <___rtld_mutex_unlock>
+    0.00 :   cccc:   mov    -0x90(%rbp),%eax
+    0.00 :   ccd2:   test   %eax,%eax
+    0.00 :   ccd4:   jne    d0e0 <_dl_lookup_symbol_x+0xae0>
+    0.00 :   ccda:   mov    0x10(%rbp),%eax
+    0.00 :   ccdd:   push   0x18(%rbp)
+    0.00 :   cce0:   mov    %r12,%r8
+    0.00 :   cce3:   mov    %rbx,%rdi
+    0.00 :   cce6:   mov    -0x88(%rbp),%r9d
+    0.00 :   cced:   mov    %r13,%rdx
+    0.00 :   ccf0:   mov    -0x98(%rbp),%rcx
+    0.00 :   ccf7:   mov    -0x80(%rbp),%rsi
+    0.00 :   ccfb:   push   %rax
+    0.00 :   ccfc:   call   c600 <_dl_lookup_symbol_x>
+    0.00 :   cd01:   pop    %rdi
+    0.00 :   cd02:   pop    %r8
+    0.00 :   cd04:   mov    %rax,%r14
+    0.00 :   cd07:   jmp    c799 <_dl_lookup_symbol_x+0x199>
+    0.00 :   cd0c:   xor    %r8d,%r8d
+    0.00 :   cd0f:   jmp    cab5 <_dl_lookup_symbol_x+0x4b5>
+    0.00 :   cd14:   test   %eax,%eax
+    0.00 :   cd16:   lea    (%rax,%rax,1),%edx
+    0.00 :   cd19:   mov    $0xa,%eax
+    0.00 :   cd1e:   mov    %r8d,-0xa8(%rbp)
+    0.00 :   cd25:   cmovne %edx,%eax
+    0.00 :   cd28:   mov    %r10,-0x98(%rbp)
+    0.00 :   cd2f:   mov    %r9d,-0x88(%rbp)
+    0.00 :   cd36:   mov    %eax,%r15d
+    0.00 :   cd39:   mov    %eax,%eax
+    0.00 :   cd3b:   lea    0x8(,%rax,8),%rdi
+    0.00 :   cd43:   call   *0x2fcf7(%rip)        # 3ca40 <__rtld_malloc>
+    0.00 :   cd49:   mov    -0x88(%rbp),%r9d
+    0.00 :   cd50:   mov    -0x98(%rbp),%r10
+    0.00 :   cd57:   test   %rax,%rax
+    0.00 :   cd5a:   mov    -0xa8(%rbp),%r8d
+    0.00 :   cd61:   mov    %rax,%r11
+    0.00 :   cd64:   je     ce6a <_dl_lookup_symbol_x+0x86a>
+    0.00 :   cd6a:   mov    %r8d,%ecx
+    0.00 :   cd6d:   test   %r8d,%r8d
+    0.00 :   cd70:   jne    cdf8 <_dl_lookup_symbol_x+0x7f8>
+    0.00 :   cd76:   add    $0x1,%r8d
+    0.00 :   cd7a:   mov    %r10,0x8(%r11,%rcx,8)
+    0.00 :   cd7f:   mov    %r8d,(%r11)
+    0.00 :   cd82:   mov    -0x80(%rbp),%rax
+    0.00 :   cd86:   mov    0x408(%rax),%rdi
+    0.00 :   cd8d:   mov    %r15d,0x410(%rax)
+    0.00 :   cd94:   mov    %r11,0x408(%rax)
+    0.00 :   cd9b:   test   %rdi,%rdi
+    0.00 :   cd9e:   je     cbcc <_dl_lookup_symbol_x+0x5cc>
+    0.00 :   cda4:   mov    %r10,-0x98(%rbp)
+    0.00 :   cdab:   mov    %r9d,-0x88(%rbp)
+    0.00 :   cdb2:   call   14b40 <_dl_scope_free>
+    0.00 :   cdb7:   mov    -0x88(%rbp),%r9d
+    0.00 :   cdbe:   mov    -0x98(%rbp),%r10
+    0.00 :   cdc5:   jmp    cbcc <_dl_lookup_symbol_x+0x5cc>
+    0.00 :   cdca:   testb  $0x4,0x2fcef(%rip)        # 3cac0 <_rtld_global_ro>
+    0.00 :   cdd1:   jne    ceed <_dl_lookup_symbol_x+0x8ed>
+    0.00 :   cdd7:   cmpl   $0x0,-0xa0(%rbp)
+    0.00 :   cdde:   jne    ced9 <_dl_lookup_symbol_x+0x8d9>
+    0.00 :   cde4:   mov    %r9d,-0x88(%rbp)
+    0.00 :   cdeb:   movb   $0x1,0x357(%r10)
+    0.00 :   cdf3:   jmp    cbe0 <_dl_lookup_symbol_x+0x5e0>
+    0.00 :   cdf8:   mov    %rax,-0xa0(%rbp)
+    0.00 :   cdff:   lea    0x8(%rax),%rdi
+    0.00 :   ce03:   mov    -0x80(%rbp),%rax
+    0.00 :   ce07:   lea    0x0(,%rcx,8),%rdx
+    0.00 :   ce0f:   mov    %r8d,-0xb4(%rbp)
+    0.00 :   ce16:   mov    0x408(%rax),%rax
+    0.00 :   ce1d:   mov    %r10,-0xb0(%rbp)
+    0.00 :   ce24:   mov    %r9d,-0xa8(%rbp)
+    0.00 :   ce2b:   lea    0x8(%rax),%rsi
+    0.00 :   ce2f:   mov    %rcx,-0x98(%rbp)
+    0.00 :   ce36:   mov    %rax,-0x88(%rbp)
+    0.00 :   ce3d:   call   2a8e0 <memcpy>
+    0.00 :   ce42:   mov    -0xb4(%rbp),%r8d
+    0.00 :   ce49:   mov    -0xb0(%rbp),%r10
+    0.00 :   ce50:   mov    -0xa8(%rbp),%r9d
+    0.00 :   ce57:   mov    -0xa0(%rbp),%r11
+    0.00 :   ce5e:   mov    -0x98(%rbp),%rcx
+    0.00 :   ce65:   jmp    cd76 <_dl_lookup_symbol_x+0x776>
+    0.00 :   ce6a:   testb  $0x4,0x2fc4f(%rip)        # 3cac0 <_rtld_global_ro>
+    0.00 :   ce71:   je     cdd7 <_dl_lookup_symbol_x+0x7d7>
+    0.00 :   ce77:   cmpb   $0x0,0x357(%r10)
+    0.00 :   ce7f:   jne    cdd7 <_dl_lookup_symbol_x+0x7d7>
+    0.00 :   ce85:   cmpl   $0x0,-0xa0(%rbp)
+    0.00 :   ce8c:   je     ce98 <_dl_lookup_symbol_x+0x898>
+    0.00 :   ce8e:   cmpb   $0x0,0x358(%r10)
+    0.00 :   ce96:   jne    ced9 <_dl_lookup_symbol_x+0x8d9>
+    0.00 :   ce98:   mov    0x30(%r10),%rdx
+    0.00 :   ce9c:   mov    0x8(%r10),%rsi
+    0.00 :   cea0:   lea    0x276d9(%rip),%rdi        # 34580 <__PRETTY_FUNCTION__.9+0x220>
+    0.00 :   cea7:   xor    %eax,%eax
+    0.00 :   cea9:   mov    %r9d,-0x98(%rbp)
+    0.00 :   ceb0:   mov    %r10,-0x88(%rbp)
+    0.00 :   ceb7:   call   fe30 <_dl_debug_printf>
+    0.00 :   cebc:   mov    -0x98(%rbp),%r9d
+    0.00 :   cec3:   mov    -0x88(%rbp),%r10
+    0.00 :   ceca:   jmp    cdd7 <_dl_lookup_symbol_x+0x7d7>
+    0.00 :   cecf:   cmpb   $0x0,0x358(%r10)
+    0.00 :   ced7:   je     cef6 <_dl_lookup_symbol_x+0x8f6>
+    0.00 :   ced9:   mov    %r9d,-0x88(%rbp)
+    0.00 :   cee0:   movb   $0x1,0x358(%r10)
+    0.00 :   cee8:   jmp    cbe0 <_dl_lookup_symbol_x+0x5e0>
+    0.00 :   ceed:   cmpl   $0x0,-0xa0(%rbp)
+    0.00 :   cef4:   jne    cecf <_dl_lookup_symbol_x+0x8cf>
+    0.00 :   cef6:   mov    -0x80(%rbp),%rax
+    0.00 :   cefa:   mov    0x8(%r10),%rsi
+    0.00 :   cefe:   mov    %r10,-0x98(%rbp)
+    0.00 :   cf05:   mov    %r9d,-0x88(%rbp)
+    0.00 :   cf0c:   mov    0x8(%rax),%rcx
+    0.00 :   cf10:   mov    0x30(%r10),%rax
+    0.00 :   cf14:   cmpb   $0x0,(%rcx)
+    0.00 :   cf17:   jne    d0ee <_dl_lookup_symbol_x+0xaee>
+    0.00 :   cf1d:   mov    %rax,%rdx
+    0.00 :   cf20:   lea    0x275d1(%rip),%rdi        # 344f8 <__PRETTY_FUNCTION__.9+0x198>
+    0.00 :   cf27:   xor    %eax,%eax
+    0.00 :   cf29:   call   fe30 <_dl_debug_printf>
+    0.00 :   cf2e:   mov    -0x88(%rbp),%r9d
+    0.00 :   cf35:   mov    -0x98(%rbp),%r10
+    0.00 :   cf3c:   jmp    cdd7 <_dl_lookup_symbol_x+0x7d7>
+    0.00 :   cf41:   mov    -0x80(%rbp),%rax
+    0.00 :   cf45:   mov    0x8(%rax),%rcx
+    0.00 :   cf49:   mov    0x30(%rax),%r8
+    0.00 :   cf4d:   cmpb   $0x0,(%rcx)
+    0.00 :   cf50:   jne    cf65 <_dl_lookup_symbol_x+0x965>
+    0.00 :   cf52:   mov    0x2fb3f(%rip),%rax        # 3ca98 <_dl_argv>
+    0.00 :   cf59:   mov    (%rax),%rcx
+    0.00 :   cf5c:   test   %rcx,%rcx
+    0.00 :   cf5f:   je     d092 <_dl_lookup_symbol_x+0xa92>
+    0.00 :   cf65:   mov    0x8(%r10),%rsi
+    0.00 :   cf69:   mov    0x30(%r10),%rdx
+    0.00 :   cf6d:   cmpb   $0x0,(%rsi)
+    0.00 :   cf70:   jne    cf81 <_dl_lookup_symbol_x+0x981>
+    0.00 :   cf72:   mov    0x2fb1f(%rip),%rax        # 3ca98 <_dl_argv>
+    0.00 :   cf79:   mov    (%rax),%rsi
+    0.00 :   cf7c:   test   %rsi,%rsi
+    0.00 :   cf7f:   je     cf9b <_dl_lookup_symbol_x+0x99b>
+    0.00 :   cf81:   lea    0x27638(%rip),%rdi        # 345c0 <__PRETTY_FUNCTION__.9+0x260>
+    0.00 :   cf88:   xor    %eax,%eax
+    0.00 :   cf8a:   mov    %r9d,-0x88(%rbp)
+    0.00 :   cf91:   call   fe30 <_dl_debug_printf>
+    0.00 :   cf96:   jmp    cbe0 <_dl_lookup_symbol_x+0x5e0>
+    0.00 :   cf9b:   lea    0x24ddc(%rip),%rsi        # 31d7e <_sys_errname+0x5de>
+    0.00 :   cfa2:   jmp    cf81 <_dl_lookup_symbol_x+0x981>
+    0.00 :   cfa4:   xor    %eax,%eax
+    0.00 :   cfa6:   xchg   %eax,%fs:0x1c
+    0.00 :   cfae:   cmp    $0x2,%eax
+    0.00 :   cfb1:   jne    cfd4 <_dl_lookup_symbol_x+0x9d4>
+    0.00 :   cfb3:   xor    %r10d,%r10d
+    0.00 :   cfb6:   mov    $0x1,%edx
+    0.00 :   cfbb:   mov    $0x81,%esi
+    0.00 :   cfc0:   mov    %fs:0x10,%rax
+    0.00 :   cfc9:   lea    0x1c(%rax),%rdi
+    0.00 :   cfcd:   mov    $0xca,%eax
+    0.00 :   cfd2:   syscall
+    0.00 :   cfd4:   lea    0x3072d(%rip),%rax        # 3d708 <_rtld_global+0x708>
+    0.00 :   cfdb:   mov    %r8d,-0xb8(%rbp)
+    0.00 :   cfe2:   mov    %r9d,-0xb4(%rbp)
+    0.00 :   cfe9:   mov    %rax,%rdi
+    0.00 :   cfec:   mov    %rax,-0x78(%rbp)
+    0.00 :   cff0:   call   *0x2fa6a(%rip)        # 3ca60 <___rtld_mutex_lock>
+    0.00 :   cff6:   mov    -0x80(%rbp),%rax
+    0.00 :   cffa:   mov    %r14,%rcx
+    0.00 :   cffd:   mov    -0xb4(%rbp),%r9d
+    0.00 :   d004:   mov    0x400(%rax),%rax
+    0.00 :   d00b:   mov    -0xb8(%rbp),%r8d
+    0.00 :   d012:   mov    %rcx,%r10
+    0.00 :   d015:   test   %rax,%rax
+    0.00 :   d018:   je     d09e <_dl_lookup_symbol_x+0xa9e>
+    0.00 :   d01e:   cmp    %rax,%r15
+    0.00 :   d021:   je     d09e <_dl_lookup_symbol_x+0xa9e>
+    0.00 :   d023:   mov    (%rax),%rdx
+    0.00 :   d026:   test   %rdx,%rdx
+    0.00 :   d029:   je     d09e <_dl_lookup_symbol_x+0xa9e>
+    0.00 :   d02b:   xor    %esi,%esi
+    0.00 :   d02d:   jmp    d03e <_dl_lookup_symbol_x+0xa3e>
+    0.00 :   d02f:   lea    0x1(%rsi),%edx
+    0.00 :   d032:   mov    %rdx,%rsi
+    0.00 :   d035:   mov    (%rax,%rdx,8),%rdx
+    0.00 :   d039:   test   %rdx,%rdx
+    0.00 :   d03c:   je     d09e <_dl_lookup_symbol_x+0xa9e>
+    0.00 :   d03e:   cmp    %rdx,%rcx
+    0.00 :   d041:   jne    d02f <_dl_lookup_symbol_x+0xa2f>
+    0.00 :   d043:   mov    %r9d,-0x90(%rbp)
+    0.00 :   d04a:   mov    0x4b0(%rdx),%r15
+    0.00 :   d051:   mov    -0x78(%rbp),%rdi
+    0.00 :   d055:   call   *0x2f9fd(%rip)        # 3ca58 <___rtld_mutex_unlock>
+    0.00 :   d05b:   movl   $0x1,%fs:0x1c
+    0.00 :   d067:   cmp    %r15,-0xb0(%rbp)
+    0.00 :   d06e:   mov    -0x90(%rbp),%r9d
+    0.00 :   d075:   je     c775 <_dl_lookup_symbol_x+0x175>
+    0.00 :   d07b:   mov    -0x80(%rbp),%rax
+    0.00 :   d07f:   mov    0x3c8(%rax),%rax
+    0.00 :   d086:   mov    %rax,-0x98(%rbp)
+    0.00 :   d08d:   jmp    ccda <_dl_lookup_symbol_x+0x6da>
+    0.00 :   d092:   lea    0x24ce5(%rip),%rcx        # 31d7e <_sys_errname+0x5de>
+    0.00 :   d099:   jmp    cf65 <_dl_lookup_symbol_x+0x965>
+    0.00 :   d09e:   mov    -0x80(%rbp),%rax
+    0.00 :   d0a2:   mov    0x408(%rax),%rax
+    0.00 :   d0a9:   test   %rax,%rax
+    0.00 :   d0ac:   je     cb08 <_dl_lookup_symbol_x+0x508>
+    0.00 :   d0b2:   mov    (%rax),%esi
+    0.00 :   d0b4:   cmp    %rax,-0xa8(%rbp)
+    0.00 :   d0bb:   je     d125 <_dl_lookup_symbol_x+0xb25>
+    0.00 :   d0bd:   test   %esi,%esi
+    0.00 :   d0bf:   je     d11d <_dl_lookup_symbol_x+0xb1d>
+    0.00 :   d0c1:   mov    %esi,%edx
+    0.00 :   d0c3:   lea    (%rax,%rdx,8),%rdi
+    0.00 :   d0c7:   jmp    d0d2 <_dl_lookup_symbol_x+0xad2>
+    0.00 :   d0c9:   add    $0x8,%rax
+    0.00 :   d0cd:   cmp    %rax,%rdi
+    0.00 :   d0d0:   je     d115 <_dl_lookup_symbol_x+0xb15>
+    0.00 :   d0d2:   mov    0x8(%rax),%rdx
+    0.00 :   d0d6:   cmp    %rdx,%rcx
+    0.00 :   d0d9:   jne    d0c9 <_dl_lookup_symbol_x+0xac9>
+    0.00 :   d0db:   jmp    d043 <_dl_lookup_symbol_x+0xa43>
+    0.00 :   d0e0:   movl   $0x1,%fs:0x1c
+    0.00 :   d0ec:   jmp    d07b <_dl_lookup_symbol_x+0xa7b>
+    0.00 :   d0ee:   mov    %rdx,%r8
+    0.00 :   d0f1:   lea    0x27448(%rip),%rdi        # 34540 <__PRETTY_FUNCTION__.9+0x1e0>
+    0.00 :   d0f8:   mov    %rax,%rdx
+    0.00 :   d0fb:   xor    %eax,%eax
+    0.00 :   d0fd:   call   fe30 <_dl_debug_printf>
+    0.00 :   d102:   mov    -0x98(%rbp),%r10
+    0.00 :   d109:   mov    -0x88(%rbp),%r9d
+    0.00 :   d110:   jmp    cdd7 <_dl_lookup_symbol_x+0x7d7>
+    0.00 :   d115:   mov    %esi,%r8d
+    0.00 :   d118:   jmp    cb08 <_dl_lookup_symbol_x+0x508>
+    0.00 :   d11d:   xor    %r8d,%r8d
+    0.00 :   d120:   jmp    cb08 <_dl_lookup_symbol_x+0x508>
+    0.00 :   d125:   cmp    %esi,%r8d
+    0.00 :   d128:   jae    cb08 <_dl_lookup_symbol_x+0x508>
+    0.00 :   d12e:   mov    -0xa8(%rbp),%rdi
+    0.00 :   d135:   mov    %r8d,%eax
+    0.00 :   d138:   lea    (%rdi,%rax,8),%rax
+    0.00 :   d13c:   jmp    d14b <_dl_lookup_symbol_x+0xb4b>
+    0.00 :   d13e:   add    $0x1,%r8d
+    0.00 :   d142:   cmp    %esi,%r8d
+    0.00 :   d145:   je     cb08 <_dl_lookup_symbol_x+0x508>
+    0.00 :   d14b:   mov    0x8(%rax),%rdx
+    0.00 :   d14f:   add    $0x8,%rax
+    0.00 :   d153:   cmp    %rdx,%rcx
+    0.00 :   d156:   jne    d13e <_dl_lookup_symbol_x+0xb3e>
+    0.00 :   d158:   jmp    d043 <_dl_lookup_symbol_x+0xa43>
+ Percent |	Source code & Disassembly of ld-linux-x86-64.so.2 for cpu_core/cycles/u (1 samples, percent: local period)
+--------------------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3    Disassembly of section .text:
+         :
+         : 5    000000000000ba10 <do_lookup_x>:
+    0.00 :   ba10:   push   %rbp
+    0.00 :   ba11:   mov    %esi,%r11d
+    0.00 :   ba14:   mov    %rsp,%rbp
+    0.00 :   ba17:   push   %r15
+    0.00 :   ba19:   push   %r14
+    0.00 :   ba1b:   push   %r13
+    0.00 :   ba1d:   push   %r12
+    0.00 :   ba1f:   push   %rbx
+    0.00 :   ba20:   sub    $0x88,%rsp
+    0.00 :   ba27:   mov    %r8,-0x68(%rbp)
+    0.00 :   ba2b:   mov    0x10(%rbp),%r12
+    0.00 :   ba2f:   mov    %rdi,-0x50(%rbp)
+    0.00 :   ba33:   mov    0x28(%rbp),%r10
+    0.00 :   ba37:   mov    %rdx,-0x78(%rbp)
+    0.00 :   ba3b:   mov    %rcx,-0x58(%rbp)
+    0.00 :   ba3f:   mov    0x8(%r9),%r15d
+    0.00 :   ba43:   mov    %r12,0x10(%rbp)
+    0.00 :   ba47:   mov    (%r9),%r8
+    0.00 :   ba4a:   cmpq   $0x0,0x38(%rbp)
+    0.00 :   ba4f:   mov    %esi,%r9d
+    0.00 :   ba52:   sete   -0x70(%rbp)
+    0.00 :   ba56:   shr    $0x6,%r9d
+    0.00 :   ba5a:   mov    %r9d,-0x60(%rbp)
+    0.00 :   ba5e:   mov    %r8,%r13
+    0.00 :   ba61:   mov    0x38(%rbp),%r9
+    0.00 :   ba65:   mov    %r15d,%r8d
+    0.00 :   ba68:   mov    0x30(%rbp),%r15d
+    0.00 :   ba6c:   jmp    bb30 <do_lookup_x+0x120>
+    0.00 :   ba71:   nopl   0x0(%rax)
+    0.00 :   ba78:   testb  $0x4,0x356(%rbx)
+    0.00 :   ba7f:   je     ba98 <do_lookup_x+0x88>
+    0.00 :   ba81:   test   %r9,%r9
+    0.00 :   ba84:   je     bb25 <do_lookup_x+0x115>
+    0.00 :   ba8a:   testb  $0x4,0x356(%r9)
+    0.00 :   ba92:   je     bb25 <do_lookup_x+0x115>
+    0.00 :   ba98:   testb  $0x8,0x31021(%rip)        # 3cac0 <_rtld_global_ro>
+    0.00 :   ba9f:   jne    bba0 <do_lookup_x+0x190>
+    0.00 :   baa5:   mov    0x32c(%rbx),%edi
+    0.00 :   baab:   test   %edi,%edi
+    0.00 :   baad:   je     bb25 <do_lookup_x+0x115>
+    0.00 :   baaf:   mov    0x70(%rbx),%rax
+    0.00 :   bab3:   movl   $0x0,-0x3c(%rbp)
+    0.00 :   baba:   movq   $0x0,-0x38(%rbp)
+    0.00 :   bac2:   mov    0x8(%rax),%rsi
+    0.00 :   bac6:   xor    %eax,%eax
+    0.00 :   bac8:   testb  $0x20,0x356(%rbx)
+    0.00 :   bacf:   je     bad7 <do_lookup_x+0xc7>
+    0.00 :   bad1:   mov    (%rbx),%rax
+    0.00 :   bad4:   add    %rax,%rsi
+    0.00 :   bad7:   mov    0x68(%rbx),%rdx
+    0.00 :   badb:   add    0x8(%rdx),%rax
+    0.00 :   badf:   mov    0x338(%rbx),%rdx
+    0.00 :   bae6:   mov    %rax,-0x48(%rbp)
+    0.00 :   baea:   test   %rdx,%rdx
+    0.00 :   baed:   je     bc08 <do_lookup_x+0x1f8>
+    0.00 :   baf3:   mov    0x334(%rbx),%ecx
+    0.00 :   baf9:   mov    -0x60(%rbp),%eax
+    0.00 :   bafc:   and    0x330(%rbx),%eax
+    0.00 :   bb02:   mov    (%rdx,%rax,8),%rax
+    0.00 :   bb06:   mov    %r11d,%edx
+    0.00 :   bb09:   shr    %cl,%edx
+    0.00 :   bb0b:   mov    %edx,%ecx
+    0.00 :   bb0d:   mov    %rax,%rdx
+    0.00 :   bb10:   shr    %cl,%rdx
+    0.00 :   bb13:   mov    %r11d,%ecx
+    0.00 :   bb16:   shr    %cl,%rax
+    0.00 :   bb19:   and    %rax,%rdx
+    0.00 :   bb1c:   and    $0x1,%edx
+    0.00 :   bb1f:   jne    bd58 <do_lookup_x+0x348>
+    0.00 :   bb25:   addq   $0x1,0x10(%rbp)
+    0.00 :   bb2a:   cmp    %r8,0x10(%rbp)
+    0.00 :   bb2e:   jae    bb90 <do_lookup_x+0x180>
+    0.00 :   bb30:   mov    0x10(%rbp),%rax
+    0.00 :   bb34:   mov    0x0(%r13,%rax,8),%rax
+    0.00 :   bb39:   mov    0x28(%rax),%rbx
+    0.00 :   bb3d:   cmp    %r10,%rbx
+    0.00 :   bb40:   je     bb25 <do_lookup_x+0x115>
+    0.00 :   bb42:   test   $0x2,%r15b
+    0.00 :   bb46:   je     ba78 <do_lookup_x+0x68>
+    0.00 :   bb4c:   mov    0x10(%rbp),%rax
+    0.00 :   bb50:   testb  $0x3,0x354(%rbx)
+    0.00 :   bb57:   je     bb68 <do_lookup_x+0x158>
+    0.00 :   bb59:   mov    %rax,0x10(%rbp)
+    0.00 :   bb5d:   jmp    ba78 <do_lookup_x+0x68>
+    0.00 :   bb62:   nopw   0x0(%rax,%rax,1)
+    0.00 :   bb68:   add    $0x1,%rax
+    0.00 :   bb6c:   cmp    %r8,%rax
+    0.00 :   bb6f:   jae    bb90 <do_lookup_x+0x180>
+    0.00 :   bb71:   mov    0x0(%r13,%rax,8),%rdx
+    0.00 :   bb76:   mov    0x28(%rdx),%rbx
+    0.00 :   bb7a:   cmp    %rbx,%r10
+    0.00 :   bb7d:   jne    bb50 <do_lookup_x+0x140>
+    0.00 :   bb7f:   mov    %rax,0x10(%rbp)
+    0.00 :   bb83:   addq   $0x1,0x10(%rbp)
+    0.00 :   bb88:   cmp    %r8,0x10(%rbp)
+    0.00 :   bb8c:   jb     bb30 <do_lookup_x+0x120>
+    0.00 :   bb8e:   xchg   %ax,%ax
+    0.00 :   bb90:   xor    %eax,%eax
+    0.00 :   bb92:   jmp    bd46 <do_lookup_x+0x336>
+    0.00 :   bb97:   nopw   0x0(%rax,%rax,1)
+    0.00 :   bba0:   mov    0x8(%rbx),%rdx
+    0.00 :   bba4:   mov    0x30(%rbx),%rcx
+    0.00 :   bba8:   cmpb   $0x0,(%rdx)
+    0.00 :   bbab:   je     bbe8 <do_lookup_x+0x1d8>
+    0.00 :   bbad:   mov    -0x50(%rbp),%rsi
+    0.00 :   bbb1:   lea    0x287b8(%rip),%rdi        # 34370 <__PRETTY_FUNCTION__.9+0x10>
+    0.00 :   bbb8:   xor    %eax,%eax
+    0.00 :   bbba:   mov    %r9,0x38(%rbp)
+    0.00 :   bbbe:   mov    %r10,0x28(%rbp)
+    0.00 :   bbc2:   mov    %r11d,-0x80(%rbp)
+    0.00 :   bbc6:   mov    %r8,-0x48(%rbp)
+    0.00 :   bbca:   call   fe30 <_dl_debug_printf>
+    0.00 :   bbcf:   mov    0x38(%rbp),%r9
+    0.00 :   bbd3:   mov    0x28(%rbp),%r10
+    0.00 :   bbd7:   mov    -0x80(%rbp),%r11d
+    0.00 :   bbdb:   mov    -0x48(%rbp),%r8
+    0.00 :   bbdf:   jmp    baa5 <do_lookup_x+0x95>
+    0.00 :   bbe4:   nopl   0x0(%rax)
+    0.00 :   bbe8:   mov    0x30ea9(%rip),%rax        # 3ca98 <_dl_argv>
+    0.00 :   bbef:   mov    (%rax),%rdx
+    0.00 :   bbf2:   lea    0x26185(%rip),%rax        # 31d7e <_sys_errname+0x5de>
+    0.00 :   bbf9:   test   %rdx,%rdx
+    0.00 :   bbfc:   cmove  %rax,%rdx
+    0.00 :   bc00:   jmp    bbad <do_lookup_x+0x19d>
+    0.00 :   bc02:   nopw   0x0(%rax,%rax,1)
+    0.00 :   bc08:   mov    -0x78(%rbp),%rax
+    0.00 :   bc0c:   mov    $0xffffffff,%edx
+    0.00 :   bc11:   mov    (%rax),%rax
+    0.00 :   bc14:   cmp    %rdx,%rax
+    0.00 :   bc17:   je     c3a8 <do_lookup_x+0x998>
+    0.00 :   bc1d:   xor    %edx,%edx
+    0.00 :   bc1f:   div    %rdi
+    0.00 :   bc22:   shl    $0x2,%rdx
+    0.00 :   bc26:   mov    0x348(%rbx),%rax
+    0.00 :   bc2d:   mov    (%rax,%rdx,1),%eax
+    0.00 :   bc30:   test   %eax,%eax
+    0.00 :   bc32:   je     bb25 <do_lookup_x+0x115>
+    0.00 :   bc38:   mov    %r13,-0x88(%rbp)
+    0.00 :   bc3f:   mov    %rbx,%r12
+    0.00 :   bc42:   mov    %rsi,%r13
+    0.00 :   bc45:   lea    -0x3c(%rbp),%r14
+    0.00 :   bc49:   mov    %r8,-0x80(%rbp)
+    0.00 :   bc4d:   lea    -0x38(%rbp),%rbx
+    0.00 :   bc51:   mov    %r11d,-0x90(%rbp)
+    0.00 :   bc58:   mov    %r10,0x28(%rbp)
+    0.00 :   bc5c:   mov    %r15d,0x30(%rbp)
+    0.00 :   bc60:   mov    %r9,0x38(%rbp)
+    0.00 :   bc64:   jmp    bc84 <do_lookup_x+0x274>
+    0.00 :   bc66:   cs nopw 0x0(%rax,%rax,1)
+    0.00 :   bc70:   mov    0x340(%r12),%rax
+    0.00 :   bc78:   mov    (%rax,%r15,4),%eax
+    0.00 :   bc7c:   test   %eax,%eax
+    0.00 :   bc7e:   je     c1e8 <do_lookup_x+0x7d8>
+    0.00 :   bc84:   sub    $0x8,%rsp
+    0.00 :   bc88:   mov    %eax,%r15d
+    0.00 :   bc8b:   mov    -0x58(%rbp),%rsi
+    0.00 :   bc8f:   mov    -0x50(%rbp),%rdi
+    0.00 :   bc93:   push   %r14
+    0.00 :   bc95:   lea    (%r15,%r15,2),%rdx
+    0.00 :   bc99:   push   %rbx
+    0.00 :   bc9a:   lea    0x0(%r13,%rdx,8),%r9
+    0.00 :   bc9f:   mov    0x18(%rbp),%rdx
+    0.00 :   bca3:   push   %r12
+    0.00 :   bca5:   push   -0x48(%rbp)
+    0.00 :   bca8:   push   %rax
+    0.00 :   bca9:   mov    0x30(%rbp),%r8d
+    0.00 :   bcad:   mov    0x20(%rbp),%ecx
+    0.00 :   bcb0:   call   b880 <check_match>
+    0.00 :   bcb5:   add    $0x30,%rsp
+    0.00 :   bcb9:   test   %rax,%rax
+    0.00 :   bcbc:   je     bc70 <do_lookup_x+0x260>
+    0.00 :   bcbe:   mov    -0x80(%rbp),%r8
+    0.00 :   bcc2:   mov    0x28(%rbp),%r10
+    0.00 :   bcc6:   mov    %rax,%rcx
+    0.00 :   bcc9:   mov    %r12,%rbx
+    0.00 :   bccc:   mov    -0x88(%rbp),%r13
+    0.00 :   bcd3:   mov    -0x90(%rbp),%r11d
+    0.00 :   bcda:   mov    0x30(%rbp),%r15d
+    0.00 :   bcde:   mov    0x38(%rbp),%r9
+    0.00 :   bce2:   nopl   (%rax)
+    0.00 :   bce5:   data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   bcf0:   movzbl 0x5(%rcx),%eax
+    0.00 :   bcf4:   mov    %eax,%edx
+    0.00 :   bcf6:   and    $0x3,%eax
+    0.00 :   bcf9:   sub    $0x1,%eax
+    0.00 :   bcfc:   and    $0x3,%edx
+    0.00 :   bcff:   cmp    $0x1,%eax
+    0.00 :   bd02:   jbe    bb25 <do_lookup_x+0x115>
+    0.00 :   bd08:   cmp    $0x3,%dl
+    0.00 :   bd0b:   jne    bd17 <do_lookup_x+0x307>
+    0.00 :   bd0d:   cmpb   $0x0,-0x70(%rbp)
+    0.00 :   bd11:   je     be50 <do_lookup_x+0x440>
+    0.00 :   bd17:   movzbl 0x4(%rcx),%eax
+    0.00 :   bd1b:   shr    $0x4,%al
+    0.00 :   bd1e:   cmp    $0x2,%al
+    0.00 :   bd20:   je     c010 <do_lookup_x+0x600>
+    0.00 :   bd26:   cmp    $0xa,%al
+    0.00 :   bd28:   je     bee0 <do_lookup_x+0x4d0>
+    0.00 :   bd2e:   cmp    $0x1,%al
+    0.00 :   bd30:   jne    bb25 <do_lookup_x+0x115>
+    0.00 :   bd36:   mov    -0x68(%rbp),%rax
+    0.00 :   bd3a:   mov    %rcx,(%rax)
+    0.00 :   bd3d:   mov    %rbx,0x8(%rax)
+    0.00 :   bd41:   mov    $0x1,%eax
+    0.00 :   bd46:   lea    -0x28(%rbp),%rsp
+    0.00 :   bd4a:   pop    %rbx
+    0.00 :   bd4b:   pop    %r12
+    0.00 :   bd4d:   pop    %r13
+    0.00 :   bd4f:   pop    %r14
+    0.00 :   bd51:   pop    %r15
+    0.00 :   bd53:   pop    %rbp
+    0.00 :   bd54:   ret
+    0.00 :   bd55:   nopl   (%rax)
+    0.00 :   bd58:   mov    %r11d,%eax
+    0.00 :   bd5b:   xor    %edx,%edx
+    0.00 :   bd5d:   div    %edi
+    0.00 :   bd5f:   mov    0x340(%rbx),%rax
+    0.00 :   bd66:   mov    (%rax,%rdx,4),%eax
+    0.00 :   bd69:   test   %eax,%eax
+    0.00 :   bd6b:   je     bb25 <do_lookup_x+0x115>
+    0.00 :   bd71:   mov    0x348(%rbx),%rdx
+    0.00 :   bd78:   mov    %r13,-0x98(%rbp)
+    0.00 :   bd7f:   mov    %r15d,0x30(%rbp)
+    0.00 :   bd83:   mov    %r11d,%r15d
+    0.00 :   bd86:   lea    (%rdx,%rax,4),%r14
+    0.00 :   bd8a:   lea    -0x3c(%rbp),%rax
+    0.00 :   bd8e:   mov    %r10,0x28(%rbp)
+    0.00 :   bd92:   mov    %rdx,%r13
+    0.00 :   bd95:   mov    %rax,-0x80(%rbp)
+    0.00 :   bd99:   mov    %rsi,-0x88(%rbp)
+    0.00 :   bda0:   mov    %r8,-0x90(%rbp)
+    0.00 :   bda7:   mov    %r9,0x38(%rbp)
+    0.00 :   bdab:   jmp    bdce <do_lookup_x+0x3be>
+    0.00 :   bdad:   nopl   0x0(%rax,%rax,1)
+    0.00 :   bdb5:   data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   bdc0:   add    $0x4,%r14
+    0.00 :   bdc4:   and    $0x1,%r12d
+    0.00 :   bdc8:   jne    c460 <do_lookup_x+0xa50>
+    0.00 :   bdce:   mov    (%r14),%r12d
+    0.00 :   bdd1:   mov    %r12d,%eax
+    0.00 :   bdd4:   xor    %r15d,%eax
+    0.00 :   bdd7:   shr    $1,%eax
+  100.00 :   bdd9:   jne    bdc0 <do_lookup_x+0x3b0>
+    0.00 :   bddb:   mov    %r14,%rax
+    0.00 :   bdde:   sub    $0x8,%rsp
+    0.00 :   bde2:   lea    -0x38(%rbp),%rcx
+    0.00 :   bde6:   push   -0x80(%rbp)
+    0.00 :   bde9:   sub    %r13,%rax
+    0.00 :   bdec:   mov    -0x58(%rbp),%rsi
+    0.00 :   bdf0:   push   %rcx
+    0.00 :   bdf1:   sar    $0x2,%rax
+    0.00 :   bdf5:   push   %rbx
+    0.00 :   bdf6:   mov    -0x50(%rbp),%rdi
+    0.00 :   bdfa:   push   -0x48(%rbp)
+    0.00 :   bdfd:   mov    %eax,%edx
+    0.00 :   bdff:   push   %rax
+    0.00 :   be00:   lea    (%rdx,%rdx,2),%rdx
+    0.00 :   be04:   mov    -0x88(%rbp),%rax
+    0.00 :   be0b:   mov    0x30(%rbp),%r8d
+    0.00 :   be0f:   mov    0x20(%rbp),%ecx
+    0.00 :   be12:   lea    (%rax,%rdx,8),%r9
+    0.00 :   be16:   mov    0x18(%rbp),%rdx
+    0.00 :   be1a:   call   b880 <check_match>
+    0.00 :   be1f:   add    $0x30,%rsp
+    0.00 :   be23:   test   %rax,%rax
+    0.00 :   be26:   je     bdc0 <do_lookup_x+0x3b0>
+    0.00 :   be28:   mov    %r15d,%r11d
+    0.00 :   be2b:   mov    0x28(%rbp),%r10
+    0.00 :   be2f:   mov    0x30(%rbp),%r15d
+    0.00 :   be33:   mov    %rax,%rcx
+    0.00 :   be36:   mov    -0x90(%rbp),%r8
+    0.00 :   be3d:   mov    -0x98(%rbp),%r13
+    0.00 :   be44:   mov    0x38(%rbp),%r9
+    0.00 :   be48:   jmp    bcf0 <do_lookup_x+0x2e0>
+    0.00 :   be4d:   nopl   (%rax)
+    0.00 :   be50:   testb  $0x3,0x354(%r9)
+    0.00 :   be58:   jne    bd17 <do_lookup_x+0x307>
+    0.00 :   be5e:   test   $0x2,%r15b
+    0.00 :   be62:   jne    c482 <do_lookup_x+0xa72>
+    0.00 :   be68:   test   $0x1,%r15b
+    0.00 :   be6c:   je     bd17 <do_lookup_x+0x307>
+    0.00 :   be72:   mov    -0x58(%rbp),%rax
+    0.00 :   be76:   cmpq   $0x0,0x8(%rax)
+    0.00 :   be7b:   je     bd17 <do_lookup_x+0x307>
+    0.00 :   be81:   cmpw   $0x0,0x6(%rax)
+    0.00 :   be86:   jne    bd17 <do_lookup_x+0x307>
+    0.00 :   be8c:   mov    0x8(%rbx),%rdx
+    0.00 :   be90:   mov    -0x50(%rbp),%rsi
+    0.00 :   be94:   xor    %eax,%eax
+    0.00 :   be96:   mov    %r9,0x38(%rbp)
+    0.00 :   be9a:   lea    0x28547(%rip),%rdi        # 343e8 <__PRETTY_FUNCTION__.9+0x88>
+    0.00 :   bea1:   mov    %rcx,-0x90(%rbp)
+    0.00 :   bea8:   mov    %r10,0x28(%rbp)
+    0.00 :   beac:   mov    %r11d,-0x88(%rbp)
+    0.00 :   beb3:   mov    %r8,-0x80(%rbp)
+    0.00 :   beb7:   call   100a0 <_dl_error_printf>
+    0.00 :   bebc:   mov    -0x90(%rbp),%rcx
+    0.00 :   bec3:   mov    0x38(%rbp),%r9
+    0.00 :   bec7:   mov    0x28(%rbp),%r10
+    0.00 :   becb:   mov    -0x88(%rbp),%r11d
+    0.00 :   bed2:   mov    -0x80(%rbp),%r8
+    0.00 :   bed6:   jmp    c4cc <do_lookup_x+0xabc>
+    0.00 :   bedb:   nopl   0x0(%rax,%rax,1)
+    0.00 :   bee0:   mov    0x30(%rbx),%rax
+    0.00 :   bee4:   lea    0x31115(%rip),%r14        # 3d000 <_rtld_global>
+    0.00 :   beeb:   mov    %rcx,-0x78(%rbp)
+    0.00 :   beef:   mov    %r11d,-0x60(%rbp)
+    0.00 :   bef3:   imul   $0x70,%rax,%r12
+    0.00 :   bef7:   mov    %rax,-0x70(%rbp)
+    0.00 :   befb:   lea    0x28(%r14,%r12,1),%rax
+    0.00 :   bf00:   add    %r14,%r12
+    0.00 :   bf03:   mov    %rax,-0x88(%rbp)
+    0.00 :   bf0a:   mov    %rax,%rdi
+    0.00 :   bf0d:   call   *0x30b4d(%rip)        # 3ca60 <___rtld_mutex_lock>
+    0.00 :   bf13:   mov    0x50(%r12),%r10
+    0.00 :   bf18:   mov    -0x60(%rbp),%r11d
+    0.00 :   bf1c:   mov    -0x78(%rbp),%rcx
+    0.00 :   bf20:   test   %r10,%r10
+    0.00 :   bf23:   je     c042 <do_lookup_x+0x632>
+    0.00 :   bf29:   mov    0x58(%r12),%r14
+    0.00 :   bf2e:   mov    %r11d,%eax
+    0.00 :   bf31:   xor    %edx,%edx
+    0.00 :   bf33:   mov    %rcx,-0x98(%rbp)
+    0.00 :   bf3a:   mov    %rax,-0x78(%rbp)
+    0.00 :   bf3e:   div    %r14
+    0.00 :   bf41:   mov    -0x78(%rbp),%rax
+    0.00 :   bf45:   mov    %rbx,-0xa0(%rbp)
+    0.00 :   bf4c:   lea    -0x2(%r14),%rdi
+    0.00 :   bf50:   mov    %r14,%rbx
+    0.00 :   bf53:   mov    %rdx,%rsi
+    0.00 :   bf56:   xor    %edx,%edx
+    0.00 :   bf58:   div    %rdi
+    0.00 :   bf5b:   mov    %rsi,-0xa8(%rbp)
+    0.00 :   bf62:   lea    0x1(%rdx),%r15
+    0.00 :   bf66:   mov    %r15,%rdx
+    0.00 :   bf69:   mov    %r15,%r14
+    0.00 :   bf6c:   mov    %rsi,%r15
+    0.00 :   bf6f:   shl    $0x5,%rdx
+    0.00 :   bf73:   mov    %rdx,%r13
+    0.00 :   bf76:   mov    %r10,%rdx
+    0.00 :   bf79:   mov    %r15,%r12
+    0.00 :   bf7c:   mov    %r13,%rax
+    0.00 :   bf7f:   mov    %rdx,-0x80(%rbp)
+    0.00 :   bf83:   mov    %rbx,%r13
+    0.00 :   bf86:   shl    $0x5,%r12
+    0.00 :   bf8a:   mov    %r14,%rbx
+    0.00 :   bf8d:   mov    %rdx,-0x90(%rbp)
+    0.00 :   bf94:   mov    %rax,%r14
+    0.00 :   bf97:   add    %rdx,%r12
+    0.00 :   bf9a:   jmp    bfb8 <do_lookup_x+0x5a8>
+    0.00 :   bf9c:   nopl   0x0(%rax)
+    0.00 :   bfa0:   test   %rdi,%rdi
+    0.00 :   bfa3:   je     c228 <do_lookup_x+0x818>
+    0.00 :   bfa9:   add    %rbx,%r15
+    0.00 :   bfac:   add    %r14,%r12
+    0.00 :   bfaf:   cmp    %r13,%r15
+    0.00 :   bfb2:   jae    c388 <do_lookup_x+0x978>
+    0.00 :   bfb8:   mov    0x8(%r12),%rdi
+    0.00 :   bfbd:   cmp    (%r12),%r11d
+    0.00 :   bfc1:   jne    bfa0 <do_lookup_x+0x590>
+    0.00 :   bfc3:   mov    -0x50(%rbp),%rsi
+    0.00 :   bfc7:   mov    %r11d,-0x60(%rbp)
+    0.00 :   bfcb:   call   2b4a0 <strcmp>
+    0.00 :   bfd0:   mov    -0x60(%rbp),%r11d
+    0.00 :   bfd4:   test   %eax,%eax
+    0.00 :   bfd6:   jne    bfa9 <do_lookup_x+0x599>
+    0.00 :   bfd8:   testb  $0x2,0x30(%rbp)
+    0.00 :   bfdc:   je     c567 <do_lookup_x+0xb57>
+    0.00 :   bfe2:   movq   -0x98(%rbp),%xmm0
+    0.00 :   bfea:   movhps -0xa0(%rbp),%xmm0
+    0.00 :   bff1:   mov    -0x68(%rbp),%rax
+    0.00 :   bff5:   mov    -0x88(%rbp),%rdi
+    0.00 :   bffc:   movups %xmm0,(%rax)
+    0.00 :   bfff:   call   *0x30a53(%rip)        # 3ca58 <___rtld_mutex_unlock>
+    0.00 :   c005:   jmp    bd41 <do_lookup_x+0x331>
+    0.00 :   c00a:   nopw   0x0(%rax,%rax,1)
+    0.00 :   c010:   mov    0x30afe(%rip),%eax        # 3cb14 <_rtld_global_ro+0x54>
+    0.00 :   c016:   test   %eax,%eax
+    0.00 :   c018:   je     bd36 <do_lookup_x+0x326>
+    0.00 :   c01e:   mov    -0x68(%rbp),%rax
+    0.00 :   c022:   cmpq   $0x0,(%rax)
+    0.00 :   c026:   jne    bb25 <do_lookup_x+0x115>
+    0.00 :   c02c:   movq   %rcx,%xmm0
+    0.00 :   c031:   movq   %rbx,%xmm2
+    0.00 :   c036:   punpcklqdq %xmm2,%xmm0
+    0.00 :   c03a:   movups %xmm0,(%rax)
+    0.00 :   c03d:   jmp    bb25 <do_lookup_x+0x115>
+    0.00 :   c042:   mov    %r11d,-0x60(%rbp)
+    0.00 :   c046:   mov    $0x1f,%esi
+    0.00 :   c04b:   mov    $0x20,%edi
+    0.00 :   c050:   mov    %rcx,-0x50(%rbp)
+    0.00 :   c054:   call   *0x309f6(%rip)        # 3ca50 <__rtld_calloc>
+    0.00 :   c05a:   mov    %rax,%r10
+    0.00 :   c05d:   test   %rax,%rax
+    0.00 :   c060:   je     c5d8 <do_lookup_x+0xbc8>
+    0.00 :   c066:   mov    %rax,0x50(%r12)
+    0.00 :   c06b:   mov    -0x60(%rbp),%r8d
+    0.00 :   c06f:   mov    $0x1f,%r14d
+    0.00 :   c075:   mov    0x309cc(%rip),%rax        # 3ca48 <__rtld_free>
+    0.00 :   c07c:   mov    -0x50(%rbp),%rcx
+    0.00 :   c080:   movq   $0x1f,0x58(%r12)
+    0.00 :   c089:   mov    %r8,%r11
+    0.00 :   c08c:   mov    %rax,0x68(%r12)
+    0.00 :   c091:   movabs $0x842108421084211,%rax
+    0.00 :   c09b:   mul    %r8
+    0.00 :   c09e:   mov    %r8,%rax
+    0.00 :   c0a1:   sub    %rdx,%rax
+    0.00 :   c0a4:   shr    $1,%rax
+    0.00 :   c0a7:   lea    (%rdx,%rax,1),%rsi
+    0.00 :   c0ab:   shr    $0x4,%rsi
+    0.00 :   c0af:   mov    %rsi,%rax
+    0.00 :   c0b2:   shl    $0x5,%rax
+    0.00 :   c0b6:   sub    %rsi,%rax
+    0.00 :   c0b9:   mov    %r8,%rsi
+    0.00 :   c0bc:   sub    %rax,%rsi
+    0.00 :   c0bf:   movabs $0x469ee58469ee5847,%rax
+    0.00 :   c0c9:   imul   %r8
+    0.00 :   c0cc:   sar    $0x3,%rdx
+    0.00 :   c0d0:   imul   $0x1d,%rdx,%rax
+    0.00 :   c0d4:   sub    %rax,%r8
+    0.00 :   c0d7:   lea    0x1(%r8),%r15
+    0.00 :   c0db:   mov    (%rcx),%edx
+    0.00 :   c0dd:   mov    -0x48(%rbp),%rax
+    0.00 :   c0e1:   mov    %r15,%rdi
+    0.00 :   c0e4:   shl    $0x5,%rdi
+    0.00 :   c0e8:   add    %rax,%rdx
+    0.00 :   c0eb:   testb  $0x2,0x30(%rbp)
+    0.00 :   c0ef:   je     c167 <do_lookup_x+0x757>
+    0.00 :   c0f1:   mov    %rsi,%rax
+    0.00 :   c0f4:   shl    $0x5,%rax
+    0.00 :   c0f8:   add    %r10,%rax
+    0.00 :   c0fb:   jmp    c10f <do_lookup_x+0x6ff>
+    0.00 :   c0fd:   nopl   (%rax)
+    0.00 :   c100:   add    %r15,%rsi
+    0.00 :   c103:   add    %rdi,%rax
+    0.00 :   c106:   cmp    %r14,%rsi
+    0.00 :   c109:   jae    c3a0 <do_lookup_x+0x990>
+    0.00 :   c10f:   cmpq   $0x0,0x8(%rax)
+    0.00 :   c114:   jne    c100 <do_lookup_x+0x6f0>
+    0.00 :   c116:   mov    -0x58(%rbp),%rsi
+    0.00 :   c11a:   mov    %r11d,(%rax)
+    0.00 :   c11d:   mov    %rdx,0x8(%rax)
+    0.00 :   c121:   mov    %rsi,0x10(%rax)
+    0.00 :   c125:   mov    0x38(%rbp),%rsi
+    0.00 :   c129:   mov    %rsi,0x18(%rax)
+    0.00 :   c12d:   imul   $0x70,-0x70(%rbp),%rax
+    0.00 :   c132:   lea    0x30ec7(%rip),%rsi        # 3d000 <_rtld_global>
+    0.00 :   c139:   mov    %rcx,-0x48(%rbp)
+    0.00 :   c13d:   mov    -0x88(%rbp),%rdi
+    0.00 :   c144:   addq   $0x1,0x60(%rsi,%rax,1)
+    0.00 :   c14a:   call   *0x30908(%rip)        # 3ca58 <___rtld_mutex_unlock>
+    0.00 :   c150:   mov    -0x68(%rbp),%rax
+    0.00 :   c154:   mov    -0x48(%rbp),%rcx
+    0.00 :   c158:   mov    %rbx,0x8(%rax)
+    0.00 :   c15c:   mov    %rcx,(%rax)
+    0.00 :   c15f:   jmp    bd41 <do_lookup_x+0x331>
+    0.00 :   c164:   sub    %r14,%rsi
+    0.00 :   c167:   mov    %rsi,%rax
+    0.00 :   c16a:   shl    $0x5,%rax
+    0.00 :   c16e:   add    %r10,%rax
+    0.00 :   c171:   jmp    c18b <do_lookup_x+0x77b>
+    0.00 :   c173:   xchg   %ax,%ax
+    0.00 :   c175:   data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   c180:   add    %r15,%rsi
+    0.00 :   c183:   add    %rdi,%rax
+    0.00 :   c186:   cmp    %r14,%rsi
+    0.00 :   c189:   jae    c164 <do_lookup_x+0x754>
+    0.00 :   c18b:   cmpq   $0x0,0x8(%rax)
+    0.00 :   c190:   jne    c180 <do_lookup_x+0x770>
+    0.00 :   c192:   mov    %r11d,(%rax)
+    0.00 :   c195:   mov    %rdx,0x8(%rax)
+    0.00 :   c199:   mov    %rcx,0x10(%rax)
+    0.00 :   c19d:   mov    %rbx,0x18(%rax)
+    0.00 :   c1a1:   movzbl 0x354(%rbx),%eax
+    0.00 :   c1a8:   and    $0x3,%eax
+    0.00 :   c1ab:   cmp    $0x2,%al
+    0.00 :   c1ad:   jne    c12d <do_lookup_x+0x71d>
+    0.00 :   c1b3:   cmpb   $0x0,0x357(%rbx)
+    0.00 :   c1ba:   jne    c12d <do_lookup_x+0x71d>
+    0.00 :   c1c0:   testb  $0x8,0x20(%rbp)
+    0.00 :   c1c4:   jne    c573 <do_lookup_x+0xb63>
+    0.00 :   c1ca:   testb  $0x4,0x308ef(%rip)        # 3cac0 <_rtld_global_ro>
+    0.00 :   c1d1:   jne    c595 <do_lookup_x+0xb85>
+    0.00 :   c1d7:   movb   $0x1,0x357(%rbx)
+    0.00 :   c1de:   jmp    c12d <do_lookup_x+0x71d>
+    0.00 :   c1e3:   nopl   0x0(%rax,%rax,1)
+    0.00 :   c1e8:   mov    -0x80(%rbp),%r8
+    0.00 :   c1ec:   mov    -0x88(%rbp),%r13
+    0.00 :   c1f3:   mov    %r12,%rbx
+    0.00 :   c1f6:   mov    -0x90(%rbp),%r11d
+    0.00 :   c1fd:   mov    0x28(%rbp),%r10
+    0.00 :   c201:   mov    0x30(%rbp),%r15d
+    0.00 :   c205:   mov    0x38(%rbp),%r9
+    0.00 :   c209:   cmpl   $0x1,-0x3c(%rbp)
+    0.00 :   c20d:   jne    bb25 <do_lookup_x+0x115>
+    0.00 :   c213:   mov    -0x38(%rbp),%rcx
+    0.00 :   c217:   test   %rcx,%rcx
+    0.00 :   c21a:   jne    bcf0 <do_lookup_x+0x2e0>
+    0.00 :   c220:   jmp    bb25 <do_lookup_x+0x115>
+    0.00 :   c225:   nopl   (%rax)
+    0.00 :   c228:   imul   $0x70,-0x70(%rbp),%rdx
+    0.00 :   c22d:   lea    0x0(%r13,%r13,2),%rax
+    0.00 :   c232:   mov    %rbx,%r15
+    0.00 :   c235:   mov    %r13,%r14
+    0.00 :   c238:   lea    0x30dc1(%rip),%rdi        # 3d000 <_rtld_global>
+    0.00 :   c23f:   mov    -0x98(%rbp),%rcx
+    0.00 :   c246:   mov    -0x80(%rbp),%r10
+    0.00 :   c24a:   mov    -0x90(%rbp),%r8
+    0.00 :   c251:   mov    -0xa0(%rbp),%rbx
+    0.00 :   c258:   mov    0x60(%rdi,%rdx,1),%rdx
+    0.00 :   c25d:   mov    -0xa8(%rbp),%rsi
+    0.00 :   c264:   shl    $0x2,%rdx
+    0.00 :   c268:   cmp    %rax,%rdx
+    0.00 :   c26b:   jb     c0db <do_lookup_x+0x6cb>
+    0.00 :   c271:   lea    0x1(%r13),%rdi
+    0.00 :   c275:   mov    %r11d,-0x98(%rbp)
+    0.00 :   c27c:   mov    %r10,-0x90(%rbp)
+    0.00 :   c283:   mov    %r8,-0x80(%rbp)
+    0.00 :   c287:   mov    %rcx,-0x60(%rbp)
+    0.00 :   c28b:   call   d8b0 <_dl_higher_prime_number>
+    0.00 :   c290:   mov    $0x20,%edi
+    0.00 :   c295:   mov    %rax,%r12
+    0.00 :   c298:   mov    %rax,%rsi
+    0.00 :   c29b:   call   *0x307af(%rip)        # 3ca50 <__rtld_calloc>
+    0.00 :   c2a1:   mov    %rax,%r13
+    0.00 :   c2a4:   test   %rax,%rax
+    0.00 :   c2a7:   je     c5d8 <do_lookup_x+0xbc8>
+    0.00 :   c2ad:   lea    -0x2(%r12),%rax
+    0.00 :   c2b2:   mov    -0x90(%rbp),%r10
+    0.00 :   c2b9:   mov    -0x60(%rbp),%rcx
+    0.00 :   c2bd:   mov    -0x80(%rbp),%r8
+    0.00 :   c2c1:   mov    -0x98(%rbp),%r11d
+    0.00 :   c2c8:   mov    %rax,-0x50(%rbp)
+    0.00 :   c2cc:   mov    %r14,%rax
+    0.00 :   c2cf:   shl    $0x5,%rax
+    0.00 :   c2d3:   test   %r14,%r14
+    0.00 :   c2d6:   lea    (%r10,%rax,1),%r15
+    0.00 :   c2da:   jne    c30d <do_lookup_x+0x8fd>
+    0.00 :   c2dc:   jmp    c4f8 <do_lookup_x+0xae8>
+    0.00 :   c2e1:   nopw   0x0(%rax,%rax,1)
+    0.00 :   c2ea:   data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   c2f5:   data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   c300:   add    $0x20,%r8
+    0.00 :   c304:   cmp    %r8,%r15
+    0.00 :   c307:   je     c4f8 <do_lookup_x+0xae8>
+    0.00 :   c30d:   mov    0x8(%r8),%rax
+    0.00 :   c311:   test   %rax,%rax
+    0.00 :   c314:   je     c300 <do_lookup_x+0x8f0>
+    0.00 :   c316:   movq   %rax,%xmm0
+    0.00 :   c31b:   mov    (%r8),%eax
+    0.00 :   c31e:   xor    %edx,%edx
+    0.00 :   c320:   mov    0x18(%r8),%r9
+    0.00 :   c324:   movhps 0x10(%r8),%xmm0
+    0.00 :   c329:   mov    %rax,%rdi
+    0.00 :   c32c:   div    %r12
+    0.00 :   c32f:   mov    %edi,%eax
+    0.00 :   c331:   mov    %rdx,%rsi
+    0.00 :   c334:   xor    %edx,%edx
+    0.00 :   c336:   divq   -0x50(%rbp)
+    0.00 :   c33a:   add    $0x1,%rdx
+    0.00 :   c33e:   mov    %rdx,%r14
+    0.00 :   c341:   shl    $0x5,%r14
+    0.00 :   c345:   mov    %rsi,%rax
+    0.00 :   c348:   shl    $0x5,%rax
+    0.00 :   c34c:   add    %r13,%rax
+    0.00 :   c34f:   jmp    c36f <do_lookup_x+0x95f>
+    0.00 :   c351:   nopl   0x0(%rax)
+    0.00 :   c355:   data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   c360:   add    %rdx,%rsi
+    0.00 :   c363:   add    %r14,%rax
+    0.00 :   c366:   cmp    %r12,%rsi
+    0.00 :   c369:   jae    c4f0 <do_lookup_x+0xae0>
+    0.00 :   c36f:   cmpq   $0x0,0x8(%rax)
+    0.00 :   c374:   jne    c360 <do_lookup_x+0x950>
+    0.00 :   c376:   mov    %edi,(%rax)
+    0.00 :   c378:   mov    %r9,0x18(%rax)
+    0.00 :   c37c:   movups %xmm0,0x8(%rax)
+    0.00 :   c380:   jmp    c300 <do_lookup_x+0x8f0>
+    0.00 :   c385:   nopl   (%rax)
+    0.00 :   c388:   mov    %r14,%rax
+    0.00 :   c38b:   mov    %rbx,%r14
+    0.00 :   c38e:   mov    %r13,%rbx
+    0.00 :   c391:   mov    -0x80(%rbp),%rdx
+    0.00 :   c395:   mov    %rax,%r13
+    0.00 :   c398:   sub    %rbx,%r15
+    0.00 :   c39b:   jmp    bf79 <do_lookup_x+0x569>
+    0.00 :   c3a0:   sub    %r14,%rsi
+    0.00 :   c3a3:   jmp    c0f1 <do_lookup_x+0x6e1>
+    0.00 :   c3a8:   mov    -0x50(%rbp),%rax
+    0.00 :   c3ac:   xor    %edx,%edx
+    0.00 :   c3ae:   movzbl (%rax),%ecx
+    0.00 :   c3b1:   test   %rcx,%rcx
+    0.00 :   c3b4:   je     c454 <do_lookup_x+0xa44>
+    0.00 :   c3ba:   movzbl 0x1(%rax),%eax
+    0.00 :   c3be:   test   %al,%al
+    0.00 :   c3c0:   je     c556 <do_lookup_x+0xb46>
+    0.00 :   c3c6:   shl    $0x4,%rcx
+    0.00 :   c3ca:   add    %rax,%rcx
+    0.00 :   c3cd:   mov    -0x50(%rbp),%rax
+    0.00 :   c3d1:   movzbl 0x2(%rax),%eax
+    0.00 :   c3d5:   test   %al,%al
+    0.00 :   c3d7:   je     c556 <do_lookup_x+0xb46>
+    0.00 :   c3dd:   shl    $0x4,%rcx
+    0.00 :   c3e1:   add    %rax,%rcx
+    0.00 :   c3e4:   mov    -0x50(%rbp),%rax
+    0.00 :   c3e8:   movzbl 0x3(%rax),%eax
+    0.00 :   c3ec:   test   %al,%al
+    0.00 :   c3ee:   je     c556 <do_lookup_x+0xb46>
+    0.00 :   c3f4:   shl    $0x4,%rcx
+    0.00 :   c3f8:   add    %rax,%rcx
+    0.00 :   c3fb:   mov    -0x50(%rbp),%rax
+    0.00 :   c3ff:   movzbl 0x4(%rax),%eax
+    0.00 :   c403:   test   %al,%al
+    0.00 :   c405:   je     c556 <do_lookup_x+0xb46>
+    0.00 :   c40b:   mov    -0x50(%rbp),%rdx
+    0.00 :   c40f:   shl    $0x4,%rcx
+    0.00 :   c413:   add    %rcx,%rax
+    0.00 :   c416:   movzbl 0x5(%rdx),%ecx
+    0.00 :   c41a:   test   %cl,%cl
+    0.00 :   c41c:   je     c443 <do_lookup_x+0xa33>
+    0.00 :   c41e:   add    $0x5,%rdx
+    0.00 :   c422:   shl    $0x4,%rax
+    0.00 :   c426:   add    $0x1,%rdx
+    0.00 :   c42a:   add    %rax,%rcx
+    0.00 :   c42d:   mov    %rcx,%rax
+    0.00 :   c430:   shr    $0x18,%rax
+    0.00 :   c434:   and    $0xf0,%eax
+    0.00 :   c439:   xor    %rcx,%rax
+    0.00 :   c43c:   movzbl (%rdx),%ecx
+    0.00 :   c43f:   test   %cl,%cl
+    0.00 :   c441:   jne    c422 <do_lookup_x+0xa12>
+    0.00 :   c443:   and    $0xfffffff,%eax
+    0.00 :   c448:   xor    %edx,%edx
+    0.00 :   c44a:   mov    %rax,%rcx
+    0.00 :   c44d:   div    %rdi
+    0.00 :   c450:   shl    $0x2,%rdx
+    0.00 :   c454:   mov    -0x78(%rbp),%rax
+    0.00 :   c458:   mov    %rcx,(%rax)
+    0.00 :   c45b:   jmp    bc26 <do_lookup_x+0x216>
+    0.00 :   c460:   mov    %r15d,%r11d
+    0.00 :   c463:   mov    -0x90(%rbp),%r8
+    0.00 :   c46a:   mov    -0x98(%rbp),%r13
+    0.00 :   c471:   mov    0x28(%rbp),%r10
+    0.00 :   c475:   mov    0x30(%rbp),%r15d
+    0.00 :   c479:   mov    0x38(%rbp),%r9
+    0.00 :   c47d:   jmp    c209 <do_lookup_x+0x7f9>
+    0.00 :   c482:   mov    0x8(%rbx),%rdx
+    0.00 :   c486:   mov    -0x50(%rbp),%rsi
+    0.00 :   c48a:   xor    %eax,%eax
+    0.00 :   c48c:   mov    %r9,0x38(%rbp)
+    0.00 :   c490:   lea    0x27f01(%rip),%rdi        # 34398 <__PRETTY_FUNCTION__.9+0x38>
+    0.00 :   c497:   mov    %rcx,-0x90(%rbp)
+    0.00 :   c49e:   mov    %r10,0x28(%rbp)
+    0.00 :   c4a2:   mov    %r11d,-0x88(%rbp)
+    0.00 :   c4a9:   mov    %r8,-0x80(%rbp)
+    0.00 :   c4ad:   call   100a0 <_dl_error_printf>
+    0.00 :   c4b2:   mov    -0x80(%rbp),%r8
+    0.00 :   c4b6:   mov    -0x88(%rbp),%r11d
+    0.00 :   c4bd:   mov    0x28(%rbp),%r10
+    0.00 :   c4c1:   mov    0x38(%rbp),%r9
+    0.00 :   c4c5:   mov    -0x90(%rbp),%rcx
+    0.00 :   c4cc:   testb  $0x1,0x364(%rbx)
+    0.00 :   c4d3:   je     bd17 <do_lookup_x+0x307>
+    0.00 :   c4d9:   mov    0x8(%rbx),%rsi
+    0.00 :   c4dd:   mov    -0x50(%rbp),%rdx
+    0.00 :   c4e1:   lea    0x27f60(%rip),%rcx        # 34448 <__PRETTY_FUNCTION__.9+0xe8>
+    0.00 :   c4e8:   xor    %edi,%edi
+    0.00 :   c4ea:   call   2240 <_dl_signal_error>
+    0.00 :   c4ef:   nop
+    0.00 :   c4f0:   sub    %r12,%rsi
+    0.00 :   c4f3:   jmp    c345 <do_lookup_x+0x935>
+    0.00 :   c4f8:   imul   $0x70,-0x70(%rbp),%r14
+    0.00 :   c4fd:   lea    0x30afc(%rip),%rax        # 3d000 <_rtld_global>
+    0.00 :   c504:   mov    %r11d,-0x80(%rbp)
+    0.00 :   c508:   mov    %r10,%rdi
+    0.00 :   c50b:   mov    %rcx,-0x60(%rbp)
+    0.00 :   c50f:   add    %rax,%r14
+    0.00 :   c512:   call   *0x68(%r14)
+    0.00 :   c516:   mov    0x3052b(%rip),%rax        # 3ca48 <__rtld_free>
+    0.00 :   c51d:   xor    %edx,%edx
+    0.00 :   c51f:   mov    %r13,%r10
+    0.00 :   c522:   mov    -0x60(%rbp),%rcx
+    0.00 :   c526:   mov    -0x80(%rbp),%r11d
+    0.00 :   c52a:   mov    %r12,0x58(%r14)
+    0.00 :   c52e:   mov    %rax,0x68(%r14)
+    0.00 :   c532:   mov    -0x78(%rbp),%rax
+    0.00 :   c536:   mov    %r13,0x50(%r14)
+    0.00 :   c53a:   mov    %r12,%r14
+    0.00 :   c53d:   div    %r12
+    0.00 :   c540:   mov    -0x78(%rbp),%rax
+    0.00 :   c544:   mov    %rdx,%rsi
+    0.00 :   c547:   xor    %edx,%edx
+    0.00 :   c549:   divq   -0x50(%rbp)
+    0.00 :   c54d:   lea    0x1(%rdx),%r15
+    0.00 :   c551:   jmp    c0db <do_lookup_x+0x6cb>
+    0.00 :   c556:   mov    %rcx,%rax
+    0.00 :   c559:   xor    %edx,%edx
+    0.00 :   c55b:   div    %rdi
+    0.00 :   c55e:   shl    $0x2,%rdx
+    0.00 :   c562:   jmp    c454 <do_lookup_x+0xa44>
+    0.00 :   c567:   movdqu 0x10(%r12),%xmm0
+    0.00 :   c56e:   jmp    bff1 <do_lookup_x+0x5e1>
+    0.00 :   c573:   cmpb   $0x0,0x358(%rbx)
+    0.00 :   c57a:   jne    c12d <do_lookup_x+0x71d>
+    0.00 :   c580:   testb  $0x4,0x30539(%rip)        # 3cac0 <_rtld_global_ro>
+    0.00 :   c587:   jne    c5b8 <do_lookup_x+0xba8>
+    0.00 :   c589:   movb   $0x1,0x358(%rbx)
+    0.00 :   c590:   jmp    c12d <do_lookup_x+0x71d>
+    0.00 :   c595:   mov    0x30(%rbx),%rdx
+    0.00 :   c599:   mov    0x8(%rbx),%rsi
+    0.00 :   c59d:   xor    %eax,%eax
+    0.00 :   c59f:   mov    %rcx,-0x48(%rbp)
+    0.00 :   c5a3:   lea    0x27ede(%rip),%rdi        # 34488 <__PRETTY_FUNCTION__.9+0x128>
+    0.00 :   c5aa:   call   fe30 <_dl_debug_printf>
+    0.00 :   c5af:   mov    -0x48(%rbp),%rcx
+    0.00 :   c5b3:   jmp    c1d7 <do_lookup_x+0x7c7>
+    0.00 :   c5b8:   mov    0x30(%rbx),%rdx
+    0.00 :   c5bc:   mov    0x8(%rbx),%rsi
+    0.00 :   c5c0:   xor    %eax,%eax
+    0.00 :   c5c2:   mov    %rcx,-0x48(%rbp)
+    0.00 :   c5c6:   lea    0x27ebb(%rip),%rdi        # 34488 <__PRETTY_FUNCTION__.9+0x128>
+    0.00 :   c5cd:   call   fe30 <_dl_debug_printf>
+    0.00 :   c5d2:   mov    -0x48(%rbp),%rcx
+    0.00 :   c5d6:   jmp    c589 <do_lookup_x+0xb79>
+    0.00 :   c5d8:   mov    -0x88(%rbp),%rdi
+    0.00 :   c5df:   call   *0x30473(%rip)        # 3ca58 <___rtld_mutex_unlock>
+    0.00 :   c5e5:   lea    0x25b00(%rip),%rdi        # 320ec <_sys_errname+0x94c>
+    0.00 :   c5ec:   xor    %eax,%eax
+    0.00 :   c5ee:   call   10140 <_dl_fatal_printf>

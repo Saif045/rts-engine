@@ -1,0 +1,4 @@
+name,src_file,src_line,total_ns,total_perc,counts,mean_ns,min_ns,max_ns,std_ns
+Initialization,/home/seif/projects/rts-engine/src/main.cpp,38,4055835,0.007393,1,4055835,4055835,4055835,0.000000
+Movement,/home/seif/projects/rts-engine/src/main.cpp,58,479735655,0.874435,1094,438515,198489,881612,167701.493633
+Simulation Tick,/home/seif/projects/rts-engine/src/main.cpp,87,480416082,0.875675,1094,439137,198903,881965,167718.812839

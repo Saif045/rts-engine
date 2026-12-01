@@ -1,0 +1,99 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 1K of event 'cpu_core/cycles/u'
+# Event count (approx.): 5049204883
+#
+# Children      Self  Command  Shared Object         Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                         
+# ........  ........  .......  ....................  ...............................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    99.97%     0.00%  rts      rts                   [.] _start
+            |
+            ---_start
+               __libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               |          
+                --99.84%--run(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)
+                          move(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)
+                          |          
+                           --6.75%--std::sqrt(float) (inlined)
+
+    99.97%     0.00%  rts      libc.so.6             [.] __libc_start_main@@GLIBC_2.34
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               |          
+                --99.84%--run(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)
+                          move(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)
+                          |          
+                           --6.75%--std::sqrt(float) (inlined)
+
+    99.97%     0.00%  rts      libc.so.6             [.] __libc_start_call_main
+            |
+            ---__libc_start_call_main
+               main
+               |          
+                --99.84%--run(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)
+                          move(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)
+                          |          
+                           --6.75%--std::sqrt(float) (inlined)
+
+    99.97%     0.00%  rts      rts                   [.] main
+            |
+            ---main
+               |          
+                --99.84%--run(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)
+                          move(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)
+                          |          
+                           --6.75%--std::sqrt(float) (inlined)
+
+    99.84%    99.84%  rts      rts                   [.] move(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)
+            |
+            ---_start
+               __libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               run(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)
+               move(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)
+               |          
+                --6.75%--std::sqrt(float) (inlined)
+
+    99.84%     0.00%  rts      rts                   [.] run(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)
+            |
+            ---run(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)
+               move(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)
+               |          
+                --6.75%--std::sqrt(float) (inlined)
+
+     6.75%     0.00%  rts      rts                   [.] std::sqrt(float) (inlined)
+            |
+            ---std::sqrt(float) (inlined)
+
+     0.13%     0.04%  rts      rts                   [.] init(std::vector<Unit, std::pmr::polymorphic_allocator<Unit> >&)
+     0.08%     0.08%  rts      rts                   [.] randomFloat(float, float)
+     0.08%     0.00%  rts      rts                   [.] float std::uniform_real_distribution<float>::operator()<std::mersenne_twister_engine<unsigned long, 32ul, 624ul, 397ul, 31ul, 2567483615ul, 11ul, 4294967295ul, 7ul, 2636928640ul, 15ul, 4022730752ul, 18ul, 1812433253ul> >(std::mersenne_twister_engine<unsigned long, 32ul, 624ul, 397ul, 31ul, 2567483615ul, 11ul, 4294967295ul, 7ul, 2636928640ul, 15ul, 4022730752ul, 18ul, 1812433253ul>&) (inlined)
+     0.08%     0.00%  rts      rts                   [.] float std::uniform_real_distribution<float>::operator()<std::mersenne_twister_engine<unsigned long, 32ul, 624ul, 397ul, 31ul, 2567483615ul, 11ul, 4294967295ul, 7ul, 2636928640ul, 15ul, 4022730752ul, 18ul, 1812433253ul> >(std::mersenne_twister_engine<unsigned long, 32ul, 624ul, 397ul, 31ul, 2567483615ul, 11ul, 4294967295ul, 7ul, 2636928640ul, 15ul, 4022730752ul, 18ul, 1812433253ul>&, std::uniform_real_distribution<float>::param_type const&) (inlined)
+     0.08%     0.00%  rts      rts                   [.] std::__detail::_Adaptor<std::mersenne_twister_engine<unsigned long, 32ul, 624ul, 397ul, 31ul, 2567483615ul, 11ul, 4294967295ul, 7ul, 2636928640ul, 15ul, 4022730752ul, 18ul, 1812433253ul>, float>::operator()() (inlined)
+     0.08%     0.00%  rts      rts                   [.] float std::generate_canonical<float, 24ul, std::mersenne_twister_engine<unsigned long, 32ul, 624ul, 397ul, 31ul, 2567483615ul, 11ul, 4294967295ul, 7ul, 2636928640ul, 15ul, 4022730752ul, 18ul, 1812433253ul> >(std::mersenne_twister_engine<unsigned long, 32ul, 624ul, 397ul, 31ul, 2567483615ul, 11ul, 4294967295ul, 7ul, 2636928640ul, 15ul, 4022730752ul, 18ul, 1812433253ul>&) (inlined)
+     0.03%     0.02%  rts      ld-linux-x86-64.so.2  [.] _dl_lookup_symbol_x
+     0.03%     0.00%  rts      ld-linux-x86-64.so.2  [.] _start
+     0.03%     0.00%  rts      ld-linux-x86-64.so.2  [.] _dl_start
+     0.03%     0.00%  rts      ld-linux-x86-64.so.2  [.] _dl_start_final (inlined)
+     0.03%     0.00%  rts      ld-linux-x86-64.so.2  [.] _dl_sysdep_start
+     0.03%     0.00%  rts      ld-linux-x86-64.so.2  [.] dl_main
+     0.03%     0.00%  rts      ld-linux-x86-64.so.2  [.] _dl_relocate_object
+     0.03%     0.00%  rts      ld-linux-x86-64.so.2  [.] _dl_relocate_object_no_relro
+     0.03%     0.00%  rts      ld-linux-x86-64.so.2  [.] elf_dynamic_do_Rela (inlined)
+     0.03%     0.00%  rts      ld-linux-x86-64.so.2  [.] elf_machine_rela (inlined)
+     0.03%     0.00%  rts      ld-linux-x86-64.so.2  [.] resolve_map (inlined)
+     0.01%     0.01%  rts      ld-linux-x86-64.so.2  [.] do_lookup_x
+     0.01%     0.00%  rts      ld-linux-x86-64.so.2  [.] _dl_new_hash (inlined)
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

@@ -1,0 +1,20 @@
+# started on Mon Nov 30 02:39:06 2026
+
+
+ Performance counter stats for './build/profile/rts' (5 runs):
+
+     4,957,242,669      cpu_atom/cycles/u                                                       ( +-  0.50% )
+     4,957,242,669      cpu_core/cycles/u                                                       ( +-  0.50% )
+   <not supported>      cpu_atom/instructions/u                                               
+    20,422,738,440      cpu_core/instructions/u                                                 ( +-  0.00% )
+     2,004,183,264      cpu_atom/branches/u                                                     ( +-  0.00% )
+     2,004,183,264      cpu_core/branches/u                                                     ( +-  0.00% )
+   <not supported>      cpu_atom/branch-misses/u                                              
+        21,243,115      cpu_core/branch-misses/u                                                ( +-  0.20% )
+   <not supported>      cpu_atom/cache-references/u                                           
+       572,195,338      cpu_core/cache-references/u                                             ( +-  1.88% )
+   <not supported>      cpu_atom/cache-misses/u                                               
+           100,481      cpu_core/cache-misses/u                                                 ( +- 23.91% )
+
+       1.186946894 +- 0.014781252 seconds time elapsed  ( +-  1.25% )
+
