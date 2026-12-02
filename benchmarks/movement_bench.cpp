@@ -1,23 +1,37 @@
-
-#include "movement/movement.hpp"
 #include <benchmark/benchmark.h>
-#include <random>
+
+#include "config/config.hpp"
+#include "simulation/simulation.hpp"
+#include "workloads/workload.hpp"
 
 static void BM_Movement(benchmark::State &state) {
-  std::pmr::vector<Unit> initial;
-  initial.reserve(state.range(0));
+  EngineConfig config;
 
-  std::mt19937 rng(42);
-  std::uniform_real_distribution<float> coord(0, 100);
-  std::uniform_real_distribution<float> speed(1, 5);
+  CLI::App app;
+  configureOptions(app, config);
 
-  for (int64_t i = 0; i < state.range(0); ++i) {
-    Position position{{coord(rng), coord(rng)}, 0};
+  std::vector<std::string> args;
 
-    Position destination{{coord(rng) + 1000, coord(rng) + 1000}, 0};
-
-    initial.emplace_back(position, destination, speed(rng));
+  try {
+    app.parse(args);
+  } catch (const CLI::ParseError &error) {
+    state.SkipWithError(error.what());
+    return;
   }
+
+  config.workload.unitCount = static_cast<int>(state.range(0));
+  config.workload.movingPercentage = static_cast<int>(state.range(1));
+
+  std::pmr::vector<Unit> initial;
+
+  config.mode = "fast";
+
+  captureConfig(config, "units-" + std::to_string(config.workload.unitCount) +
+                            "-moving-" +
+                            std::to_string(config.workload.movingPercentage) +
+                            ".toml");
+
+  initWorkload(initial, config.workload);
 
   std::pmr::vector<Unit> units = initial;
 
@@ -25,26 +39,21 @@ static void BM_Movement(benchmark::State &state) {
 
   for (auto _ : state) {
     state.PauseTiming();
-
     units = initial;
-
     state.ResumeTiming();
 
     benchmark::DoNotOptimize(units.data());
 
-    for (int tick = 0; tick < ticks; ++tick) {
-      move(units, 0.05f);
-    }
+    run(units, config.ticks, config.tickRate, RunMode::Unpaced);
 
     benchmark::ClobberMemory();
   }
 
-  state.SetItemsProcessed(state.iterations() * ticks * state.range(0));
+  state.SetItemsProcessed(state.iterations() * config.ticks *
+                          config.workload.unitCount);
 }
 
 BENCHMARK(BM_Movement)
-    ->Arg(1000)
-    ->Arg(10000)
-    ->Arg(100000)
-    ->Arg(1000000)
+    ->ArgsProduct({{1000, 10000, 100000, 1000000}, {0, 50, 100}})
+    ->ArgNames({"units", "moving_pct"})
     ->Unit(benchmark::kMillisecond);

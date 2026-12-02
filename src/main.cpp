@@ -1,44 +1,32 @@
+#include "config/config.hpp"
+#include "simulation/simulation.hpp"
+#include "tracking_memory.hpp"
+#include "workloads/workload.hpp"
 
-#include "./movement/movement.hpp"
-#include "./profiling.hpp"
-#include "./tracking_memory.hpp"
-#include "helpers/helpers.hpp"
-
-#include <cassert>
 #include <iostream>
-// #include <memory_resource>
-// #include <thread>
-#include <vector>
+#include <string>
+#include <string_view>
 
-constexpr float tickRate = 20.0f;
-constexpr float deltaTime = 1.0f / tickRate;
-constexpr int maxUnits = 100000;
-const int startingUnits = 100000;
+int main(int argc, char *argv[]) {
 
-void init(std::pmr::vector<Unit> &units) {
-  RTS_PROFILE_ZONE("Initialization");
+  EngineConfig config;
 
-  units.reserve(maxUnits);
+  CLI::App app{"RTS Engine"};
 
-  for (int i = 0; i < startingUnits; ++i) {
-    Position position{
-        .coordinates = {.x = randomFloat(0, 100), .y = randomFloat(0, 100)},
-        .surfaceId = 0};
+  configureOptions(app, config);
 
-    Position destination{
-        .coordinates = {.x = randomFloat(0, 100), .y = randomFloat(0, 100)},
-        .surfaceId = 0};
+  CLI11_PARSE(app, argc, argv);
 
-    float speed = randomFloat(1, 5);
+  captureConfig(config, "effective.toml");
 
-    units.emplace_back(position, destination, speed);
-  }
-}
+  RunMode mode = config.mode == "fast" ? RunMode::Unpaced : RunMode::RealTime;
 
-void run(std::pmr::vector<Unit> &units) {
-  for (int tick = 0; tick < 10000; ++tick) {
-    move(units, deltaTime);
-  }
+  TrackingMemory memory;
+  std::pmr::vector<Unit> units{&memory};
+
+  initWorkload(units, config.workload);
+
+  run(units, config.ticks, config.tickRate, mode);
 
   double checksum = 0;
 
@@ -48,38 +36,6 @@ void run(std::pmr::vector<Unit> &units) {
   }
 
   std::cout << checksum << '\n';
-}
-
-// void run(std::pmr::vector<Unit> &units) {
-//   using Clock = std::chrono::steady_clock;
-
-//   constexpr std::chrono::milliseconds tickDuration(50);
-
-//   Clock::time_point nextTick = Clock::now();
-
-//   while (true) {
-//     {
-//       RTS_PROFILE_ZONE("Simulation Tick");
-//       move(units);
-//     }
-
-//     RTS_PROFILE_FRAME();
-// #ifdef RTS_ENABLE_TRACY
-//     TracyPlot("Unit Count", static_cast<int64_t>(units.size()));
-//     TracyPlot("Unit Capacity", static_cast<int64_t>(units.capacity()));
-// #endif
-
-//     nextTick += tickDuration;
-//     std::this_thread::sleep_until(nextTick);
-//   }
-// }
-
-int main() {
-
-  TrackingMemory memory;
-  std::pmr::vector<Unit> units{&memory};
-  init(units);
-  run(units);
 
   return 0;
 }

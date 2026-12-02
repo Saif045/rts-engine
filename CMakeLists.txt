@@ -17,6 +17,9 @@ option(RTS_BUILD_BENCHMARKS "Build RTS benchmarks" OFF)
 add_library(rts_core STATIC
     src/movement/movement.cpp
     src/helpers/helpers.cpp
+    src/workloads/workload.cpp
+    src/simulation/simulation.cpp
+    src/config/config.cpp
 )
 
 target_include_directories(rts_core PUBLIC src)
@@ -24,7 +27,16 @@ target_include_directories(rts_core PUBLIC src)
 target_compile_options(rts_core PRIVATE
     -Wall -Wextra -Wpedantic
 )
+FetchContent_Declare(
+    cli11
+    GIT_REPOSITORY https://github.com/CLIUtils/CLI11.git
+    GIT_TAG v2.5.0
+    GIT_SHALLOW TRUE
+)
 
+FetchContent_MakeAvailable(cli11)
+
+target_link_libraries(rts_core PUBLIC CLI11::CLI11)
 
 # ==================== RTS Executable ====================
 
@@ -85,4 +97,18 @@ if(RTS_BUILD_BENCHMARKS)
         rts_core
         benchmark::benchmark_main
     )
+endif()
+
+
+
+include(CTest)
+
+if(BUILD_TESTING)
+    add_executable(rts_tests
+        tests/movement_test.cpp
+    )
+
+    target_link_libraries(rts_tests PRIVATE rts_core)
+
+    add_test(NAME MovementTests COMMAND rts_tests)
 endif()

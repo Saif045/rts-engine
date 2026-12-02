@@ -1,0 +1,9 @@
+# Workload
+units = 100000
+moving_pct = 50
+seed = 42
+
+# Simulation
+tick_rate = 20
+ticks = 600
+mode = "realtime"
