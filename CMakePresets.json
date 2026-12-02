@@ -28,7 +28,8 @@
       "name": "profile",
       "inherits": "base",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "RTS_BUILD_BENCHMARKS": "ON"
       }
     }
     ,
@@ -37,7 +38,8 @@
   "inherits": "base",
   "cacheVariables": {
     "CMAKE_BUILD_TYPE": "RelWithDebInfo",
-    "RTS_ENABLE_TRACY": "ON"
+    "RTS_ENABLE_TRACY": "ON",
+    "RTS_BUILD_BENCHMARKS": "OFF"
   }
 }
 
