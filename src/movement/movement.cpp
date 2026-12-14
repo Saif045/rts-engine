@@ -3,7 +3,6 @@
 #include <cassert>
 #include <cmath>
 
-
 void move(std::pmr::vector<Unit> &units, float deltaTime) {
   RTS_PROFILE_ZONE("Movement");
   for (auto &unit : units) {
@@ -11,7 +10,9 @@ void move(std::pmr::vector<Unit> &units, float deltaTime) {
 
     float dx = unit.destination.coordinates.x - unit.position.coordinates.x;
     float dy = unit.destination.coordinates.y - unit.position.coordinates.y;
-
+    if (dx == 0.0f && dy == 0.0f) {
+      continue;
+    }
     float distanceSquared = dx * dx + dy * dy;
     float step = unit.movementSpeed * deltaTime;
 

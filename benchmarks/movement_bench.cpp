@@ -4,6 +4,9 @@
 #include "simulation/simulation.hpp"
 #include "workloads/workload.hpp"
 
+#include <string>
+#include <vector>
+
 static void BM_Movement(benchmark::State &state) {
   EngineConfig config;
 
@@ -19,38 +22,47 @@ static void BM_Movement(benchmark::State &state) {
     return;
   }
 
+  // Apply benchmark scenario overrides
   config.workload.unitCount = static_cast<int>(state.range(0));
-  config.workload.movingPercentage = static_cast<int>(state.range(1));
 
-  std::pmr::vector<Unit> initial;
+  config.workload.movingPercentage = static_cast<int>(state.range(1));
 
   config.mode = "fast";
 
+  // Save effective configuration
   captureConfig(config, "units-" + std::to_string(config.workload.unitCount) +
                             "-moving-" +
                             std::to_string(config.workload.movingPercentage) +
                             ".toml");
 
+  // Generate the initial world
+  std::pmr::vector<Unit> initial;
   initWorkload(initial, config.workload);
 
+  // Create mutable simulation state
   std::pmr::vector<Unit> units = initial;
 
-  constexpr int ticks = 100;
-
+  // Benchmark execution
   for (auto _ : state) {
     state.PauseTiming();
-    units = initial;
-    state.ResumeTiming();
 
-    benchmark::DoNotOptimize(units.data());
+    units = initial;
+
+    auto data = units.data();
+    benchmark::DoNotOptimize(data);
+
+    state.ResumeTiming();
 
     run(units, config.ticks, config.tickRate, RunMode::Unpaced);
 
     benchmark::ClobberMemory();
   }
 
+  // Report workload throughput
   state.SetItemsProcessed(state.iterations() * config.ticks *
                           config.workload.unitCount);
+
+  state.counters["ticks_per_iteration"] = config.ticks;
 }
 
 BENCHMARK(BM_Movement)
