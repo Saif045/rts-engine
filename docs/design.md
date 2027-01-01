@@ -47,7 +47,9 @@ flowchart TD
 
 **Example.** Deleting a unit may move the last packed unit into its slot. A pending order must still address the intended unit. Reject stale IDs even after reuse. Break equal-distance targeting ties by stable ID so compaction cannot choose the winner.
 
-**Open.** Packed slot maps, sparse sets, EnTT, AoS and SoA are candidates. Entity identity, component membership and physical layout are separate decisions. A slot map alone provides no ECS query model. Keep global spatial indices, flow fields and team visibility grids separate from per-unit storage where useful.
+**First candidate.** Try a sparse-set ECS with EnTT against the existing vector before adopting a dependency. Keep movement math, initial conditions and tick count identical. Compare a custom packed slot map with aligned component arrays if the evidence warrants it. Entity selection and overlapping control groups can refer to IDs without relocating units. A shared navigation order can outlive selection.
+
+**Open.** Entity identity, component membership and physical layout are separate decisions. A slot map alone provides no ECS query model. Keep global spatial indices, flow fields and team visibility grids separate from per-unit storage where useful.
 
 ### 03 · Define deterministic behavior before optimization
 
@@ -71,6 +73,16 @@ Define ordering for commands, creation, deletion, ties and parallel merges. A wo
 
 Start with one match per process for isolation and profiling. Keep mutable state owned by the match. Revisit shared hosting if measured per-process overhead warrants the complexity.
 
+### Movement as the first end-to-end example
+
+One Move order persists across many ticks. The client selects locally and sends one request identifying a set of units and a destination. The server resolves membership, validates each unit and assigns an execution tick. Record the accepted logical order independently of its network encoding.
+
+The group can share route planning. Each unit still has its own speed, position, neighbors and arrival condition. Compare an open field with a narrow crossing. The crossing forces individual decisions even when every unit received the same order.
+
+**Preferred client model to test.** Model C adds local prediction of owned movement to authoritative snapshots. Show the order marker immediately. Reconcile from the server tick and acknowledged orders, then reapply pending inputs. Interpolate remote units between visible samples. Prediction affects presentation only. Keep the snapshot-only client as a comparison and fallback.
+
+**Decision test.** Compare time from click to first visible movement, correction distance and frequency, bytes per second in each direction and server tick cost. Test rejected orders and crowded paths under delay and loss. Prediction can improve responsiveness even when traffic stays identical.
+
 ### 06 · Limit scope and preserve learning
 
 Use a 2D simulation initially. Preserve room for surfaces and height where navigation needs them. Defer graphics, elaborate combat, matchmaking and editors. Put new ideas in a backlog until they serve a requirement or a defined learning question.
@@ -78,3 +90,10 @@ Use a 2D simulation initially. Preserve room for surfaces and height where navig
 Build small implementations to understand unfamiliar mechanisms. Prefer established libraries for commodity infrastructure and security. Keep custom code when it teaches something specific or meets a measured need. AI can accelerate familiar implementation. The owner should be able to predict behavior, explain failures and defend trade-offs.
 
 Maintain this page as the decision log. When a decision changes, capture the constraint, alternatives, evidence and reason here. Link to experiments instead of copying results. Track progress only in the roadmap.
+
+
+### 07 · Experiment before integration
+
+**Decision.** Keep temporary implementations, tests, measurements and a decision record together in one numbered study. Engine code never imports experiments. The [development workflow](experiments.md#profiling-today) builds only the selected study. Promote accepted code once and keep its regression coverage.
+
+**Reason.** This lets one developer abandon or revisit experiments without maintaining every old dependency. A single dev build supports daily iteration. Optimized measurements and Tracy traces use separately compiled versions of the same sources so instrumentation cannot distort the baseline. Sanitizers run separately. Release excludes all investigation targets and their dependencies.

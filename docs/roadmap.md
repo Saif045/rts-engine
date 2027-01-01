@@ -14,11 +14,21 @@ markmap:
 - [x] Separate realtime pacing from fast execution.
 - [x] Add movement tests, sanitizer presets, Tracy, perf and Google Benchmark.
 - [x] Capture run configuration, build metadata and working tree changes.
-- Keep the original movement workload as a comparison point.
+- [x] Isolate experimental targets and captures. Keep release free of development tools.
+- [x] Share workload configuration and counters across benchmarks.
 
-### 1 · Next up — one deterministic tick
+### First study · Entity storage
+
+- [ ] Keep vector movement as the baseline and test EnTT with identical floating-point movement rules.
+- [ ] Check entity lifetime, mixed movement, deletion and stale handles before timing.
+- [ ] Compare iteration and membership costs across populations and moving fractions.
+- [ ] Record the choice before promoting code. Leave fixed-point changes for the next comparison.
+
+### 1 · World and tick through movement
 
 - [ ] Separate world state and single-tick execution from the clock in the runner.
+- [ ] Trace a mixed-speed group toward one goal on open ground. Advance until arrival without repeating the input.
+- [ ] Measure tick computation separately from pacing. Report p50, p99, deadline misses and accumulated lateness.
 - [ ] Choose fixed-point range and resolution from explicit world bounds.
   - Test zero speed, negative directions, diagonals and exact arrival.
   - Check maximum distance, overflow and speed below one subunit per tick.
@@ -31,8 +41,9 @@ markmap:
 
 ### 2 · Identity and orders
 
-- [ ] Keep vector storage and add stable IDs, player ownership and deterministic spawn order.
+- [ ] Add stable IDs, player ownership and deterministic spawn order.
 - [ ] Define Move and Stop with a tick, player, sequence and unit IDs.
+- [ ] Redirect half a moving group. Verify the rest keep their orders and that changing UI selection has no simulation effect.
 - [ ] Specify duplicate, stale, late and conflicting order behavior.
 - [ ] Test deletion, slot reuse, invalid ownership and two orders on one tick.
 - Exit when compacting storage cannot redirect an order or change a tie result.
@@ -49,7 +60,9 @@ markmap:
 ### 4 · Representative interactions
 
 - [ ] Add a simple spatial grid. Check queries against brute force on small worlds.
-- [ ] Move groups around obstacles. Start with a grid and deterministic local separation.
+- [ ] Compare the same group in open terrain and at a choke point. Track arrival time, overlaps and stuck units.
+- [ ] Separate route planning from local avoidance and final spacing. Compare individual A* paths with a shared flow field for common goals.
+- [ ] Export timestamped visible movement samples. Measure how often direction and speed change before choosing a wire format.
 - [ ] Add nearest-target combat, damage, death and reinforcements.
 - [ ] Exercise ownership, costs and cooldowns with a minimal production rule.
 - [ ] Compute team visibility and extract per-player views for synthetic clients.
@@ -68,7 +81,7 @@ markmap:
 
 - [ ] Select one experiment based on the baseline.
   - Storage and iteration — packed handles, active lists, EnTT, AoS or SoA.
-  - Navigation — shared flow fields, spatial sorting or alternative grid sizes.
+  - Navigation — route reuse, spatial sorting or alternative grid sizes.
   - Execution — allocation strategy, SIMD or deterministic parallel work.
 - [ ] Verify behavior, then measure the candidate against the same replay suite.
 - [ ] Test other compilers and architectures when available. Vary worker counts for parallel code.
@@ -89,11 +102,14 @@ markmap:
 - [ ] Start with full per-player snapshots. Test enemies entering and leaving vision.
 - [ ] Check events, targeting responses and minimap data for hidden information.
 - [ ] Measure bytes per client and server encoding time in the Project 1 battles.
+- [ ] Compare ID lists, roster bitsets and versioned group references on the same orders. Test stale membership and reuse.
 - Exit when clients reconstruct their permitted view and hidden state stays private.
 
-### 3 · Handle network constraints
+### 3 · Test prediction and network constraints
 
 - [ ] Test loss, delay, jitter, reordering and reconnects.
+- [ ] Compare snapshots alone with [predicted movement](design.md#movement-as-the-first-end-to-end-example) using identical traffic first. Measure response time and correction errors.
+- [ ] Compare regular position updates with movement segments and periodic corrections in open ground and congestion.
 - [ ] Compare acknowledged deltas, quantization and update priorities against full snapshots.
 - [ ] Recover with a fresh baseline when a delta dependency is missing.
 - Exit when clients converge after loss and stay within the chosen bandwidth budget.

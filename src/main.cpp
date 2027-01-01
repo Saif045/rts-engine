@@ -3,8 +3,7 @@
 #include "tracking_memory.hpp"
 #include "workloads/workload.hpp"
 
-// #include <iostream>
-// #include <string_view>
+#include <memory_resource>
 #include <string>
 
 int main(int argc, char *argv[]) {
@@ -21,22 +20,16 @@ int main(int argc, char *argv[]) {
 
   RunMode mode = config.mode == "fast" ? RunMode::Unpaced : RunMode::RealTime;
 
-  //
-  TrackingMemory memory;
-  std::pmr::vector<Unit> units{&memory};
+  auto *resource = std::pmr::get_default_resource();
+#ifdef RTS_ENABLE_TRACY
+  TrackingMemory tracking(resource);
+  resource = &tracking;
+#endif
+  std::pmr::vector<Unit> units{resource};
 
   initWorkload(units, config.workload);
 
   run(units, config.ticks, config.tickRate, mode);
-
-  // double checksum = 0;
-
-  // for (const auto &unit : units) {
-  //   checksum += unit.position.coordinates.x;
-  //   checksum += unit.position.coordinates.y;
-  // }
-
-  // std::cout << checksum << '\n';
 
   return 0;
 }

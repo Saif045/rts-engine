@@ -17,18 +17,28 @@ Markdown is the source of truth. GitHub [renders the Mermaid diagrams](https://d
 From the repo root, use CMake with presets, Ninja and a C++20 compiler. Initial configuration fetches dependencies.
 
 ```bash
-cmake --preset profile
-cmake --build build/profile
-ctest --test-dir build/profile --output-on-failure
+./scripts/dev.sh engine build
+./scripts/dev.sh engine test
 
 # 100,000 units, half moving, 30 simulated seconds at 20 Hz
-./build/profile/rts --units 100000 --moving_pct 50 --ticks 600 --tick_rate 20 --mode realtime
+./build/dev/engine/rts --units 100000 --moving_pct 50 --ticks 600 --tick_rate 20 --mode realtime
 
 # Unpaced CPU workload and idle comparison
-./build/profile/rts --units 1000000 --moving_pct 100 --ticks 1000 --mode fast
-./build/profile/rts --units 1000000 --moving_pct 0 --ticks 1000 --mode fast
+./build/dev/engine/rts --units 1000000 --moving_pct 100 --ticks 1000 --mode fast
+./build/dev/engine/rts --units 1000000 --moving_pct 0 --ticks 1000 --mode fast
 ```
 
-[Current defaults](rts.toml) come from `rts.toml`. Select another file with `--config` or `RTS_CONFIG`. Named flags override its values, including `--seed`. Set `RTS_CAPTURE_DIR` to save the effective configuration. The `tracy` preset builds the instrumented executable under `build/tracy/`.
+[Current defaults](rts.toml) come from `rts.toml`. Select another file with `--config` or `RTS_CONFIG`. Named flags override its values, including `--seed`. Set `RTS_CAPTURE_DIR` to save the effective configuration. The separate `build/dev/engine/rts_tracy` runner records Tracy zones and tracked unit allocations.
 
-See [profiling runs](docs/experiments.md#profiling-today) for capture commands.
+## Build variants
+
+| Preset | Contents |
+|---|---|
+| `dev` | Optimized engine with symbols, tests, benchmark and a separate Tracy runner |
+| `debug` | Debugger-friendly runner and tests |
+| `sanitized` | Runner and tests with AddressSanitizer and UndefinedBehaviorSanitizer |
+| `release` | Optimized engine only, with CLI11 as its sole fetched dependency |
+
+Use `cmake --preset release && cmake --build build/release` for the standalone engine. The same syntax works for each preset. Existing builds using the old profile and tracy presets can stay on disk. Use dev for both workflows now.
+
+See the [experiment workflow](docs/experiments.md#profiling-today) for filtered benchmarks, captures and adding an isolated experiment.
